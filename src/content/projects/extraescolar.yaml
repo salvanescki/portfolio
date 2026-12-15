@@ -1,0 +1,53 @@
+published: true
+featured: false
+order: 6
+name:
+  es: "Extraescolar"
+  en: "Extraescolar"
+shortDescription:
+  es: "Proyecto de Nerdearla Vibeathon 2025 que extiende Google Classroom; mi aporte se centró en el tablero de estadísticas y métricas de entregas y calificaciones con Recharts."
+  en: "Nerdearla Vibeathon 2025 project extending Google Classroom; my contribution focused on the grade and submission stats/metrics dashboard powered by Recharts."
+description:
+  es: "Prototipo web desarrollado en equipo durante Nerdearla Vibeathon 2025 (48 horas) con el objetivo de extender las capacidades de Google Classroom mediante vistas consolidadas de seguimiento académico, métricas visuales de entregas y calificaciones, y herramientas complementarias para docentes y coordinadores."
+  en: "Team web prototype built during Nerdearla Vibeathon 2025 (48-hour hackathon) to extend Google Classroom with consolidated academic tracking views, visual submission and grade analytics, and companion workflows for teachers and coordinators."
+problem:
+  es: "Extender Google Classroom con un panel consolidado de estadísticas y métricas visuales de entregas, pendientes y promedios por tarea y curso que no se visualizan integrados en una sola vista nativa."
+  en: "Extending Google Classroom with a consolidated stats and metrics dashboard for submissions, pending coursework, and normalized grade averages across assignments and courses."
+role:
+  es: "Tablero de estadísticas y métricas de calificaciones/entregas: tarjetas KPI, gráficos con Recharts, hooks de datos de Google Classroom (tareas y entregas paginadas) y agregación en cliente."
+  en: "Grade and submission stats/metrics dashboard: KPI cards, Recharts visualizations, Google Classroom coursework and paginated submission hooks, and client-side metric aggregation."
+technologies:
+  - "React 18"
+  - "TypeScript"
+  - "Vite 7"
+  - "React Router 7"
+  - "Tailwind CSS 3"
+  - "shadcn/ui (Radix UI)"
+  - "Recharts"
+  - "Zod"
+  - "Google Classroom API"
+features:
+  es:
+    - "Tarjetas KPI globales y por tarea (entregas totales, trabajos pendientes, promedio normalizado de 0 a 100 y porcentaje de aprobación con umbral >= 70 %)."
+    - "Visualizaciones interactivas en Recharts: gráfico de dona por estado de entrega (corregida, entregada, comenzada, reclamada) y gráficos de barras horizontales apiladas por tarea y por curso/célula."
+    - "Carrusel selector de tareas de Google Classroom sincronizado con el listado detallado de estado por estudiante."
+    - "Hooks dedicados a Google Classroom API para obtener tareas y entregas paginadas con cancelación de efectos, junto al hook useGradeStats para unir nóminas con entregas y calcular métricas."
+  en:
+    - "Global and per-assignment KPI cards tracking total submissions, pending work, normalized 0–100 average grades, and pass rate (>= 70% threshold)."
+    - "Interactive Recharts visualizations including a submission-status donut chart and stacked horizontal bar charts broken down by assignment and by course/cell."
+    - "Interactive Google Classroom assignment selector carousel linked to a per-student submission and grading status list."
+    - "Dedicated Google Classroom API hooks fetching coursework and paginated student submissions with effect cleanup cancellation, paired with useGradeStats joining rosters with submissions."
+architecture:
+  es: "Frontend en React 18 + TypeScript organizado por funcionalidades (src/features/) consumiendo la API de Google Classroom en cliente. El repositorio público corresponde al prototipo frontend construido en 48 horas de hackathon (sin suite de pruebas automatizadas ni repositorio público del backend auxiliar)."
+  en: "Feature-sliced React 18 + TypeScript frontend (src/features/) consuming the Google Classroom API on the client. The public repository represents the 48-hour hackathon frontend prototype (without an automated test suite or public companion backend repository)."
+technicalDecisions:
+  es:
+    - "Modularización del módulo de calificaciones en subcomponentes especializados (tarjetas KPI, sección de gráficos, estadísticas por tarea y listado de estudiantes) para iterar rápido durante la hackathon."
+    - "Agregación y normalización de calificaciones (0–100) en un hook dedicado (useGradeStats) desacoplado de la presentación de gráficos."
+    - "Control de paginación y cancelación en la carga de entregas de Google Classroom para evitar actualizaciones de estado tras desmontar vistas."
+  en:
+    - "Modularizing the grade analytics feature into focused subcomponents (KPI cards, charts section, per-assignment stats, and student list) for rapid hackathon iteration."
+    - "Isolating 0–100 grade normalization and metric aggregation inside a dedicated useGradeStats hook decoupled from chart presentation."
+    - "Handling pagination and effect cleanup cancellation when fetching Google Classroom submissions to avoid stale state updates."
+repositoryVisibility: public
+githubUrl: "https://github.com/sd-extraescolar/extraescolar-web-app"

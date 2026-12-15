@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { developerProfile } from '../../data/profile';
+import { LOCALES, isLocale, type Locale } from '../../i18n/config';
+import { getDictionary, getLocalizedPath } from '../../i18n/utils';
+import { getFeaturedProjects } from '../../utils/projects';
+import { buildPageSeo } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const langParam = Astro.params.lang;
+const locale: Locale = isLocale(langParam) ? langParam : 'es';
+const dict = getDictionary(locale);
+const featuredProjects = await getFeaturedProjects();
+
+const currentPath = getLocalizedPath(locale);
+const catalogHref = getLocalizedPath(locale, 'projects');
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const seo = buildPageSeo({
+  locale,
+  title: `${developerProfile.name} — ${developerProfile.roleTitle[locale]}`,
+  description: developerProfile.heroCopy[locale],
+  pathname: currentPath,
+  site,
+  ogType: 'website',
+});
+---
+
+<BaseLayout locale={locale} seo={seo} currentPath={currentPath}>
+  <section
+    aria-labelledby="hero-heading"
+    class="border-b border-border bg-bg py-12 sm:py-16"
+  >
+    <div class="container-main max-w-4xl space-y-5">
+      <p class="m-0 font-mono text-sm font-medium text-accent">
+        {developerProfile.roleTitle[locale]}
+      </p>
+
+      <h1
+        id="hero-heading"
+        class="m-0 text-3xl font-bold tracking-tight sm:text-5xl"
+      >
+        {developerProfile.name}
+      </h1>
+
+      <p class="m-0 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
+        {developerProfile.heroCopy[locale]}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="#projects" class="btn-primary">
+          {dict.hero.viewProjects}
+        </a>
+        <a href="#contact" class="btn-secondary">
+          {dict.hero.contactMe}
+        </a>
+        <a
+          href={developerProfile.contact.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-2 py-1.5 text-sm font-medium text-muted underline-offset-4 hover:text-accent hover:underline"
+        >
+          {dict.hero.githubLabel}
+        </a>
+        <a
+          href={developerProfile.contact.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-2 py-1.5 text-sm font-medium text-muted underline-offset-4 hover:text-accent hover:underline"
+        >
+          {dict.hero.linkedinLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="projects"
+    aria-labelledby="projects-heading"
+    class="container-main py-14 sm:py-20"
+  >
+    <div
+      class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <div class="max-w-2xl space-y-2">
+        <h2
+          id="projects-heading"
+          class="m-0 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          {dict.projects.featuredTitle}
+        </h2>
+        <p class="m-0 text-sm leading-relaxed text-muted sm:text-base">
+          {dict.projects.featuredSubtitle}
+        </p>
+      </div>
+
+      <a
+        href={catalogHref}
+        class="btn-secondary shrink-0 self-start sm:self-auto"
+      >
+        {dict.projects.viewAll} &rarr;
+      </a>
+    </div>
+
+    {featuredProjects.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} headingLevel="h3" />
+        ))}
+      </div>
+    ) : (
+      <p
+        data-empty-catalog
+        class="card-surface m-0 p-6 text-sm text-muted"
+      >
+        {dict.projects.emptyState}
+      </p>
+    )}
+  </section>
+
+  <section
+    id="about"
+    aria-labelledby="about-heading"
+    class="border-t border-border bg-surface py-12 sm:py-16"
+  >
+    <div class="container-main space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <h2 id="about-heading" class="m-0 text-xl font-bold tracking-tight sm:text-2xl">
+          {dict.about.title}
+        </h2>
+        <p class="m-0 text-sm leading-relaxed text-muted sm:text-base">
+          {developerProfile.about.intro[locale]}
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="space-y-2">
+          <h3 class="m-0 text-sm font-semibold uppercase tracking-wide text-text">
+            {dict.about.educationTitle}
+          </h3>
+          <p class="m-0 text-sm leading-relaxed text-muted">
+            {developerProfile.about.education[locale]}
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="m-0 text-sm font-semibold uppercase tracking-wide text-text">
+            {dict.about.interestsTitle}
+          </h3>
+          <ul class="m-0 space-y-1.5 pl-4 text-sm text-muted">
+            {developerProfile.about.interests[locale].map((interest) => (
+              <li>{interest}</li>
+            ))}
+          </ul>
+        </div>
+
+        {developerProfile.about.languages && (
+          <div class="space-y-2">
+            <h3 class="m-0 text-sm font-semibold uppercase tracking-wide text-text">
+              {dict.about.languagesTitle}
+            </h3>
+            <ul class="m-0 space-y-1.5 pl-4 text-sm text-muted">
+              {developerProfile.about.languages[locale].map((language) => (
+                <li>{language}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="contact"
+    aria-labelledby="contact-heading"
+    class="border-t border-border bg-bg py-12 sm:py-16"
+  >
+    <div class="container-main space-y-6">
+      <div class="max-w-2xl space-y-2">
+        <h2 id="contact-heading" class="m-0 text-xl font-bold tracking-tight sm:text-2xl">
+          {dict.contact.title}
+        </h2>
+        <p class="m-0 text-sm leading-relaxed text-muted sm:text-base">
+          {dict.contact.description}
+        </p>
+      </div>
+
+      <dl class="m-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="space-y-1.5">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-muted">
+            {dict.contact.emailLabel}
+          </dt>
+          <dd class="m-0 space-y-1">
+            {developerProfile.contact.emails.map((email) => (
+              <div>
+                <a
+                  href={`mailto:${email}`}
+                  class="text-sm font-medium text-accent underline-offset-4 hover:underline break-all"
+                >
+                  {email}
+                </a>
+              </div>
+            ))}
+          </dd>
+        </div>
+
+        <div class="space-y-1.5">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-muted">
+            {dict.contact.githubLabel} / {dict.contact.linkedinLabel}
+          </dt>
+          <dd class="m-0 flex flex-wrap gap-4 text-sm font-medium">
+            <a
+              href={developerProfile.contact.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline-offset-4 hover:underline"
+            >
+              {dict.contact.githubLabel}
+            </a>
+            <a
+              href={developerProfile.contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent underline-offset-4 hover:underline"
+            >
+              {dict.contact.linkedinLabel}
+            </a>
+          </dd>
+        </div>
+
+        {developerProfile.contact.location && (
+          <div class="space-y-1.5">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">
+              {dict.contact.locationLabel}
+            </dt>
+            <dd class="m-0 text-sm text-text">
+              {developerProfile.contact.location[locale]}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

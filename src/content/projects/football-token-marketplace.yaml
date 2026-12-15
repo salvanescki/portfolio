@@ -1,0 +1,74 @@
+published: true
+featured: true
+order: 1
+name:
+  es: "Football Player Token Marketplace"
+  en: "Football Player Token Marketplace"
+shortDescription:
+  es: "Plataforma full-stack para valuar e intercambiar tokens respaldados por el rendimiento de futbolistas de las cinco grandes ligas europeas, con OMS, custodia en escrow, observabilidad y 199 archivos de pruebas."
+  en: "Full-stack platform for valuing and trading player-backed tokens tied to performance across Europe's top five football leagues, featuring an OMS, escrow custody, observability, and 199 test files."
+description:
+  es: "Aplicación full-stack que integra ingesta automatizada de datos deportivos, un motor determinístico de valuación de tokens, un sistema de gestión de órdenes (OMS) para mercado primario y secundario entre usuarios, seguimiento de portafolio en tiempo real y paneles de observabilidad y gobernanza administrativa."
+  en: "Full-stack application combining automated sports data ingestion, a deterministic token valuation engine, a primary and peer-to-peer secondary Order Management System (OMS), real-time portfolio tracking, and administrative governance and observability views."
+problem:
+  es: "Traducir métricas reales de rendimiento futbolístico en las cinco principales ligas europeas (Premier League, Bundesliga, La Liga, Serie A y Ligue 1) en un sistema transparente y auditable de valuación e intercambio de tokens con alta confiabilidad operativa."
+  en: "Translating real-world player performance metrics across Europe's top five leagues (Premier League, Bundesliga, La Liga, Serie A, and Ligue 1) into a transparent, auditable token valuation and peer-to-peer trading platform with strong operational reliability."
+role:
+  es: "Backend, arquitectura, integración, frontend, infraestructura, CI/CD, etc. (trabajo transversal en un equipo de 3 desarrolladores)."
+  en: "Backend, architecture, integration, frontend, infrastructure, CI/CD, and related cross-cutting work (within a 3-developer team)."
+technologies:
+  - "NestJS 11"
+  - "TypeScript"
+  - "PostgreSQL 16"
+  - "TypeORM"
+  - "Redis"
+  - "React 18"
+  - "Vite"
+  - "React Router 7"
+  - "Recharts"
+  - "Zod"
+  - "Playwright"
+  - "Jest"
+  - "Vitest"
+  - "Testcontainers"
+  - "Prometheus"
+  - "Pino"
+  - "Dependency Cruiser"
+  - "Docker"
+features:
+  es:
+    - "Autenticación JWT sin estado con bcryptjs y control de acceso basado en roles (ADMIN y USUARIO)."
+    - "Catálogo de jugadores con filtros por liga, equipo y posición, búsqueda textual, scroll infinito y vista detallada."
+    - "Ingesta automatizada desde WhoScored (Playwright Extra Stealth) y sincronización con football-data.org con registro auditable de ejecuciones."
+    - "Motor de valuación versionado e inmutable (estrategias GLOBAL y POSICIONAL), historial de cotizaciones, recálculo programado y vista de Equipo de la Semana."
+    - "Sistema de gestión de órdenes (OMS) con compras en mercado primario y órdenes de venta entre usuarios con saldos bloqueados en escrow y prevención de wash-trading."
+    - "Portafolio con valuación neta en tiempo real, precio promedio ponderado (PPP), ganancias/pérdidas no realizadas (PnL), gráficos históricos y auditoría de operaciones."
+    - "Observabilidad con métricas Prometheus, logging estructurado Pino, decorador de auditoría y sondas Terminus /health/live y /health/ready."
+  en:
+    - "Stateless JWT authentication with bcryptjs and role-based access control (ADMIN and USUARIO)."
+    - "Player catalog with league, team, and position filtering, text search, infinite scroll, and detailed player modals."
+    - "Automated data ingestion from WhoScored (Playwright Extra Stealth) and football-data.org synchronization with execution audit records."
+    - "Versioned, immutable valuation engine (GLOBAL and POSICIONAL strategies), historical quote snapshots, scheduled recalculation, and Team of the Week views."
+    - "Order Management System (OMS) supporting primary treasury purchases and peer-to-peer secondary sell orders with escrowed locked balances and wash-trading prevention."
+    - "Real-time portfolio valuation, weighted average cost basis (PPP), unrealized PnL, historical Recharts visualizations, and operation audit trails."
+    - "Observability via Prometheus metrics, structured Pino logs, custom audit logging interceptor/decorator, and Terminus /health/live and /health/ready probes."
+architecture:
+  es: "Backend modular en NestJS 11 con PostgreSQL 16 (6 migraciones explícitas) y caché distribuida en Redis, acompañado por un frontend en React 18 + Vite. Los límites de arquitectura en capas y dominio puro se validan de forma automatizada en CI mediante 6 reglas de Dependency Cruiser, complementadas con 199 archivos de pruebas (125 en backend incluyendo integración con Testcontainers y 74 en frontend)."
+  en: "Modular NestJS 11 backend backed by PostgreSQL 16 (6 explicit migrations) and Redis caching, paired with a React 18 + Vite frontend. Layered and pure-domain architectural boundaries are enforced automatically in CI via 6 Dependency Cruiser rules, backed by 199 automated test files (125 backend files including Testcontainers integration suites and 74 frontend files)."
+technicalDecisions:
+  es:
+    - "Verificación automática de límites arquitectónicos con dependency-cruiser en CI para aislar el dominio puro, impedir acceso directo de controladores a datos y evitar dependencias circulares."
+    - "Pirámide de pruebas extensa con PostgreSQL real en contenedores (Testcontainers) para validar migraciones, reglas transaccionales del OMS y flujos críticos."
+    - "Caché en Redis con manejo en modo degradado y sondas de disponibilidad multi-dependencia (PostgreSQL, Redis y Football-Data.org)."
+    - "Auditoría transversal mediante middleware, interceptor y decorador dedicado con sanitización de registros."
+  en:
+    - "Programmatic architectural boundary enforcement via dependency-cruiser in CI to keep the domain layer pure, block controllers from touching data access directly, and prevent circular dependencies."
+    - "Multi-tier test pyramid using real PostgreSQL instances via Testcontainers to verify migrations, transactional OMS rules, and critical user journeys."
+    - "Redis caching with graceful degraded-mode handling and multi-dependency readiness probes (PostgreSQL, Redis, and Football-Data.org)."
+    - "Cross-cutting auditability implemented through custom NestJS middleware, interceptor, and decorator with log sanitization."
+repositoryVisibility: public
+githubUrl: "https://github.com/salvanescki/dapps2026GrupoQ"
+productionUrl: "https://dapps2026-grupo-q.vercel.app/"
+demoNote:
+  es: "La aplicación requiere iniciar sesión para acceder a las vistas autenticadas; quienes visiten la demo pueden registrar su propia cuenta desde /register."
+  en: "Authentication is required to access the main views; visitors can register their own account at /register to explore the live application."

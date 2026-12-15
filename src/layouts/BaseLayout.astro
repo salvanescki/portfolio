@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import { developerProfile } from '../data/profile';
+import type { Locale } from '../i18n/config';
+import { getDictionary } from '../i18n/utils';
+import type { PageSeoMetadata } from '../utils/seo';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SeoHead from '../components/SeoHead.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  seo: PageSeoMetadata;
+  currentPath: string;
+  alternatePath?: string;
+  minimalChrome?: boolean;
+  githubUrl?: string;
+  linkedinUrl?: string;
+}
+
+const {
+  locale,
+  seo,
+  currentPath,
+  alternatePath,
+  minimalChrome = false,
+  githubUrl = developerProfile.contact.githubUrl,
+  linkedinUrl = developerProfile.contact.linkedinUrl,
+} = Astro.props;
+
+const dict = getDictionary(locale);
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={locale} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.remove('no-js');
+        let theme = null;
+        try {
+          const stored = window.localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          }
+        } catch {}
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+      })();
+    </script>
+    <SeoHead seo={seo} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">
+      {dict.site.skipToContent}
+    </a>
+
+    {minimalChrome ? (
+      <header class="border-b border-border bg-bg">
+        <div class="container-main flex items-center justify-between gap-4 py-3.5">
+          <span class="text-base font-semibold tracking-tight text-text">
+            {dict.site.name}
+          </span>
+          <ThemeToggle locale={locale} />
+        </div>
+      </header>
+    ) : (
+      <Header
+        locale={locale}
+        currentPath={currentPath}
+        alternatePath={alternatePath}
+      />
+    )}
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    {minimalChrome ? (
+      <footer class="mt-16 border-t border-border bg-bg py-8">
+        <div class="container-main text-sm text-muted">
+          <p class="m-0">&copy; {currentYear} {dict.site.name}</p>
+        </div>
+      </footer>
+    ) : (
+      <Footer
+        locale={locale}
+        githubUrl={githubUrl}
+        linkedinUrl={linkedinUrl}
+      />
+    )}
+  </body>
+</html>

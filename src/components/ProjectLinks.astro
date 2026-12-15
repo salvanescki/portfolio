@@ -1,0 +1,87 @@
+---
+import type { Locale } from '../i18n/config';
+import { getDictionary } from '../i18n/utils';
+import type { LocalizedString, RepositoryVisibility } from '../utils/schemas';
+
+interface Props {
+  locale: Locale;
+  repositoryVisibility: RepositoryVisibility;
+  githubUrl?: string;
+  productionUrl?: string;
+  demoNote?: LocalizedString;
+  compact?: boolean;
+  projectName?: string;
+}
+
+const {
+  locale,
+  repositoryVisibility,
+  githubUrl,
+  productionUrl,
+  demoNote,
+  compact = false,
+  projectName,
+} = Astro.props;
+
+const dict = getDictionary(locale);
+
+const showGithub = repositoryVisibility === 'public' && Boolean(githubUrl);
+const showDemo = Boolean(productionUrl);
+const showDemoNote = showDemo && Boolean(demoNote) && !compact;
+const hasAnyLink = showGithub || showDemo;
+
+const repoAriaLabel = projectName
+  ? `${dict.projects.repositoryLink} — ${projectName}`
+  : dict.projects.repositoryLink;
+
+const demoAriaLabel = projectName
+  ? `${dict.projects.liveDemoLink} — ${projectName}`
+  : dict.projects.liveDemoLink;
+---
+
+{hasAnyLink && (
+  <div class:list={[compact ? 'flex flex-wrap items-center gap-3' : 'space-y-3']}>
+    <div class="flex flex-wrap items-center gap-3">
+      {showGithub && githubUrl && (
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={repoAriaLabel}
+          class:list={[
+            compact
+              ? 'text-sm font-medium text-muted underline-offset-4 hover:text-accent hover:underline'
+              : 'btn-secondary',
+          ]}
+        >
+          {dict.projects.repositoryLink}
+        </a>
+      )}
+
+      {showDemo && productionUrl && (
+        <a
+          href={productionUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={demoAriaLabel}
+          class:list={[
+            compact
+              ? 'text-sm font-medium text-accent underline-offset-4 hover:underline'
+              : 'btn-primary',
+          ]}
+        >
+          {dict.projects.liveDemoLink}
+        </a>
+      )}
+    </div>
+
+    {showDemoNote && demoNote && (
+      <p
+        data-demo-note
+        class="m-0 rounded-md border border-border bg-surface-subtle px-3.5 py-2.5 text-sm text-muted"
+      >
+        {demoNote[locale]}
+      </p>
+    )}
+  </div>
+)}

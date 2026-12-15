@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/config';
+import { getDictionary, getLocalizedPath } from '../i18n/utils';
+import type { ProjectEntry } from '../utils/projects';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props {
+  project: ProjectEntry;
+  locale: Locale;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, locale, headingLevel = 'h3' } = Astro.props;
+const dict = getDictionary(locale);
+const { data, id } = project;
+
+const detailHref = getLocalizedPath(locale, `projects/${id}`);
+const title = data.name[locale];
+const shortDescription = data.shortDescription[locale];
+
+const initials = title
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0]?.toUpperCase() ?? '')
+  .join('');
+
+const orderLabel = String(data.order).padStart(2, '0');
+const HeadingTag = headingLevel;
+---
+
+<article
+  data-project-card={id}
+  class="card-surface flex h-full flex-col overflow-hidden"
+>
+  <div class="border-b border-border bg-surface-subtle">
+    {data.coverImage ? (
+      <Image
+        src={data.coverImage.image}
+        alt={data.coverImage.alt[locale]}
+        width={data.coverImage.image.width}
+        height={data.coverImage.image.height}
+        loading="lazy"
+        decoding="async"
+        class="block aspect-16/9 w-full object-cover"
+      />
+    ) : (
+      <div
+        data-cover-fallback
+        aria-hidden="true"
+        class="relative flex aspect-16/9 w-full flex-col justify-between overflow-hidden bg-surface-subtle p-5"
+      >
+        <div class="flex items-center justify-between font-mono text-xs text-muted">
+          <span>{orderLabel}</span>
+          <span>{data.technologies[0]}</span>
+        </div>
+        <div class="flex items-end justify-between gap-4">
+          <span class="font-mono text-2xl font-semibold tracking-tight text-text">
+            {initials}
+          </span>
+          <span class="h-px flex-1 bg-border" />
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between gap-5 p-5">
+    <div class="space-y-3">
+      <HeadingTag class="m-0 text-lg font-semibold leading-snug text-text">
+        <a
+          href={detailHref}
+          class="no-underline transition-colors hover:text-accent"
+        >
+          {title}
+        </a>
+      </HeadingTag>
+
+      <p class="m-0 text-sm leading-relaxed text-muted">
+        {shortDescription}
+      </p>
+
+      <ul
+        aria-label={dict.projects.stackTitle}
+        class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+      >
+        {data.technologies.map((tech) => (
+          <li class="tech-tag">{tech}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <a
+        href={detailHref}
+        class="text-sm font-semibold text-accent no-underline hover:underline"
+      >
+        {dict.projects.viewDetails} &rarr;
+      </a>
+
+      <ProjectLinks
+        locale={locale}
+        repositoryVisibility={data.repositoryVisibility}
+        githubUrl={data.githubUrl}
+        productionUrl={data.productionUrl}
+        compact={true}
+        projectName={title}
+      />
+    </div>
+  </div>
+</article>
