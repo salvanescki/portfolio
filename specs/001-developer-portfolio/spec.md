@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-14
 
-**Status**: Draft
+**Status**: Ready for Implementation
 
 **Supporting Research**: [research.md](./research.md) *(Authoritative development-time repository analysis and final editorial decisions — project selection, visibility, demo access, responsibility summaries, and pending confirmations)*
 
@@ -23,7 +23,7 @@ A technical recruiter, engineering manager, or fellow developer lands on the por
 **Acceptance Scenarios**:
 
 1. **Given** a visitor opens the localized landing page (`/es/` or `/en/`), **When** the page finishes loading, **Then** the visitor sees a concise professional introduction, a short developer description, working links to GitHub, LinkedIn, and the contact section, and clear primary navigation to the projects section.
-2. **Given** the landing page is rendered on desktop, tablet, or mobile, **When** comparing visual hierarchy and layout prominence, **Then** the featured/curated projects section receives significantly greater visual prominence than the developer's biography.
+2. **Given** the landing page is rendered on desktop, tablet, or mobile, **When** comparing visual hierarchy and layout prominence, **Then** the featured/curated projects section appears immediately after the concise hero introduction, precedes the About section in DOM and visual flow, and receives significantly greater visual prominence than the developer's biography.
 3. **Given** one or more developer-approved projects exist in the catalog, **When** a visitor views the project catalog, **Then** each approved project is rendered in a dedicated card displaying its localized name, localized short description, representative visual, main technologies, a link to its public GitHub repository when public (omitted cleanly when repositories are private), and navigation to its individual project page.
 4. **Given** an approved project has a verified production URL, **When** its card is displayed in the catalog, **Then** a working live demo link is shown alongside the GitHub repository link.
 5. **Given** an approved project does not have a verified production URL, **When** its card is displayed in the catalog, **Then** no live demo link, placeholder link, or disabled demo button is displayed.
@@ -78,7 +78,7 @@ A Spanish-speaking or English-speaking visitor accesses the portfolio root URL o
 **Acceptance Scenarios**:
 
 1. **Given** a visitor navigates to the root route `/`, **When** the request is processed, **Then** the visitor is redirected to the configured default language landing page (`/es/`).
-2. **Given** a visitor is viewing any page under `/es/` or `/en/` (including landing, catalog, about, contact, or an individual project page), **When** the visitor activates the language switcher to select the other language and a translation of that page exists, **Then** the visitor is taken directly to the exact equivalent page in the selected language.
+2. **Given** a visitor is viewing any page under `/es/` or `/en/` (including the landing page—with its `#about` and `#contact` sections—the project catalog, or an individual project page), **When** the visitor activates the language switcher to select the other language and a translation of that page exists, **Then** the visitor is taken directly to the exact equivalent page in the selected language.
 3. **Given** a visitor switches language while viewing a page, **When** the localized page loads, **Then** all visible navigation items, headings, labels, buttons, project content, alternative text, document language attributes, and page metadata are displayed in the selected language with zero untranslated UI strings.
 4. **Given** a visitor is on an individual project page where a target-language translation is unexpectedly unavailable, **When** the visitor attempts to switch languages, **Then** the system routes the visitor gracefully to the target language's project catalog (or landing page) rather than presenting a broken link or 404 error.
 
@@ -180,7 +180,7 @@ Visitors access the portfolio from smartphones, tablets, laptops, and large moni
 - **FR-017** *(F004)*: Pre-publication validation MUST reject project entries that have invalid URLs, missing required metadata fields, or incomplete required bilingual fields rather than publishing broken or fabricated content.
 
 #### Internationalization (F005)
-- **FR-018** *(F005)*: The portfolio MUST support full Spanish (`es`) and English (`en`) versions accessible via explicit language routes `/es/` and `/en/` (and corresponding localized sub-routes).
+- **FR-018** *(F005)*: The portfolio MUST support full Spanish (`es`) and English (`en`) versions accessible via explicit language routes `/es/` and `/en/` (and corresponding language-prefixed sub-routes such as `/es/projects/`, `/en/projects/`, `/es/projects/[slug]/`, and `/en/projects/[slug]/`).
 - **FR-019** *(F005)*: Navigating to the root route `/` MUST redirect visitors to the default language route (`/es/`).
 - **FR-020** *(F005)*: The portfolio MUST provide a visible, accessible language switcher on every page that preserves the visitor's current page (including individual project pages) whenever the target-language translation exists, and falls back gracefully to the target language's project catalog or landing page if a translation is unavailable.
 - **FR-021** *(F005)*: All user-facing elements—navigation, interface labels, headings, body copy, project content, alternative text, error pages, and SEO metadata—MUST be translated into both Spanish and English with full structural parity.

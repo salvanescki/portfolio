@@ -16,7 +16,6 @@ This document defines the typed domain entities, Astro Content Collection schema
 | `LocalizedString` | `{ es: string; en: string }` | Both `es` and `en` MUST be non-empty strings after `.trim()`. |
 | `LocalizedStringList` | `{ es: string[]; en: string[] }` | Both `es` and `en` MUST contain at least 1 non-empty trimmed string. |
 | `Slug` | `string` | Lowercase kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), unique across all entries, shared identically across `/es/projects/[slug]/` and `/en/projects/[slug]/`. |
-| `ProjectStatus` | `'active' \| 'completed' \| 'archived' \| 'prototype'` | Optional lifecycle badge; UI label resolved via `UiDictionary` (`status.<value>`). |
 | `RepositoryVisibility` | `'public' \| 'private'` | Controls strict build-time validation of `githubUrl` (`FR-005`, `FR-010`, `FR-017`). |
 
 ---
@@ -35,7 +34,6 @@ This document defines the typed domain entities, Astro Content Collection schema
 | `published` | `boolean` | **Yes** (default `false`) | Publication gate. Only entries with `published: true` are rendered in catalog, detail pages, navigation, and sitemap. Rejected projects are never committed to `src/content/projects/`. |
 | `featured` | `boolean` | **Yes** (default `false`) | Marks flagship projects highlighted on `/es/` and `/en/` landing pages (`F001`). |
 | `order` | `number` (int ≥ 1) | **Yes** | Explicit deterministic display priority (ascending) for catalog and featured showcase ordering. |
-| `status` | `ProjectStatus` | Optional | Optional lifecycle status (`active`, `completed`, `archived`, `prototype`). Omitted cleanly when absent. |
 | `name` | `LocalizedString` | **Yes** | Project title in Spanish and English. |
 | `shortDescription` | `LocalizedString` | **Yes** | Concise card summary for `/es/`, `/en/`, `/es/projects/`, `/en/projects/` (`FR-005`). |
 | `description` | `LocalizedString` | **Yes** | Full project overview for the individual project page (`FR-008`). |
@@ -75,7 +73,6 @@ All rules below MUST execute during `astro check`, `astro build`, and automated 
 
 | Optional Field | Behavior When Omitted / Empty | Affected UI Components |
 |---|---|---|
-| `status` | Status badge element is not rendered; card/header spacing remains balanced. | `ProjectCard`, `ProjectDetailHeader` |
 | `role` | Personal contribution block is not rendered. | `ProjectDetail` |
 | `githubUrl` (`repositoryVisibility: 'private'`) | Repository link is completely omitted; no disabled button, no private URL, no public-repo implication (`FR-005`, `FR-010`). | `ProjectCard`, `ProjectLinks` |
 | `productionUrl` | Live demo link is completely omitted; no disabled button or "coming soon" placeholder (`FR-006`, `FR-010`). | `ProjectCard`, `ProjectLinks` |
@@ -85,16 +82,16 @@ All rules below MUST execute during `astro check`, `astro build`, and automated 
 
 ### 2.4 Curation Alignment Matrix (6 Approved Projects from `research.md`)
 
-| Approved Project | Planned Slug | `repositoryVisibility` | `githubUrl` | `productionUrl` | `demoNote` | `screenshots` (Current) |
-|---|---|---|---|---|---|---|
-| Football Player Token Marketplace | `football-token-marketplace` | `'public'` | Public repo (`salvanescki/dapps2026GrupoQ`) | Verified Vercel URL | Self-registration required | Pending developer review (omitted until approved) |
-| BlockRent | `blockrent` | `'public'` | Public repo (`CrisIanBech/unq-blockchain`) | Omitted | Omitted | Pending developer review |
-| Similar Game | `similar-game` | `'private'` | **Omitted (enforced)** | Verified Railway URL | Optional cold-start note | Pending developer review |
-| K-NN over MNIST | `knn-mnist` | `'public'` | Public repo (`salvanescki/tpProgConcurrente`) | Omitted | Omitted | Pending developer review (omission allowed) |
-| Palabras Encadenadas (Words) | `palabras-encadenadas` | `'public'` | Public repo (`salvanescki/unq-ui-nicolas-salvanescki-trabajo-final`) | **Omitted** (API 402) | Omitted | Pending developer review |
-| Extraescolar | `extraescolar` | `'public'` | Public repo (`sd-extraescolar/extraescolar-web-app`) | Omitted | Omitted | Pending developer review |
+| Approved Project | Planned Slug | `order` | `featured` | `repositoryVisibility` | `githubUrl` | `productionUrl` | `demoNote` | `screenshots` (Current) |
+|---|---|---|---|---|---|---|---|---|
+| Football Player Token Marketplace | `football-token-marketplace` | `1` | `true` | `'public'` | Public repo (`salvanescki/dapps2026GrupoQ`) | Verified Vercel URL | Self-registration required | Pending developer review (omitted until approved) |
+| BlockRent | `blockrent` | `2` | `true` | `'public'` | Public repo (`CrisIanBech/unq-blockchain`) | Omitted | Omitted | Pending developer review |
+| Similar Game | `similar-game` | `3` | `true` | `'private'` | **Omitted (enforced)** | Verified Railway URL | Optional cold-start note | Pending developer review |
+| K-NN over MNIST | `knn-mnist` | `4` | `true` | `'public'` | Public repo (`salvanescki/tpProgConcurrente`) | Omitted | Omitted | Pending developer review (omission allowed) |
+| Palabras Encadenadas (Words) | `palabras-encadenadas` | `5` | `false` | `'public'` | Public repo (`salvanescki/unq-ui-nicolas-salvanescki-trabajo-final`) | **Omitted** (API 402) | Omitted | Pending developer review |
+| Extraescolar | `extraescolar` | `6` | `false` | `'public'` | Public repo (`sd-extraescolar/extraescolar-web-app`) | Omitted | Omitted | Pending developer review |
 
-*(Excluded projects — **MythosTCG** and **The Binding of Isaac in Wollok** — MUST NOT have files in `src/content/projects/`.)*
+*(Initial `featured` selection highlights the top 4 projects matching `research.md` order; toggling `featured` or `order` requires editing only the YAML file per `FR-015`. Excluded projects — **MythosTCG** and **The Binding of Isaac in Wollok** — MUST NOT have files in `src/content/projects/`.)*
 
 ---
 
@@ -105,9 +102,8 @@ All rules below MUST execute during `astro check`, `astro build`, and automated 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | `string` | **Yes** | Developer's verified display name. |
-| `roleTitle` | `LocalizedString` | **Yes** | Concise professional title (e.g., Software Developer / Desarrollador de Software). |
-| `headline` | `LocalizedString` | **Yes** | Concise landing introduction (`FR-001`). |
-| `shortBio` | `LocalizedString` | **Yes** | Brief developer description shown in hero (`FR-001`). |
+| `roleTitle` | `LocalizedString` | **Yes** | Concise professional title (`Desarrollador de Software Full-Stack` / `Full-Stack Software Developer`). |
+| `heroCopy` | `LocalizedString` | **Yes** | Verbatim developer-approved bilingual landing introduction & short description from `research.md` Section 7 (`FR-001`, `Constitution VI`). |
 | `about` | `{ intro: LocalizedString; education: LocalizedString; interests: LocalizedStringList; languages?: LocalizedStringList }` | **Yes** | Concise About section data derived strictly from developer-provided information (`FR-026`). |
 | `contact` | `{ emails: string[]; githubUrl: string; linkedinUrl: string; location?: LocalizedString }` | **Yes** | Verified direct contact (`mailto:` email addresses, ≥ 1) and professional profile links (`FR-002`, `FR-027`). No backend form. |
 
@@ -128,9 +124,9 @@ All rules below MUST execute during `astro check`, `astro build`, and automated 
 | `site` | Site-level metadata & brand labels | `name`, `defaultDescription`, `skipToContent` |
 | `nav` | Header & landmark navigation | `home`, `projects`, `about`, `contact`, `ariaLabel` |
 | `hero` | Landing hero actions | `viewProjects`, `contactMe`, `githubLabel`, `linkedinLabel` |
-| `projects` | Catalog & detail section headings/actions | `featuredTitle`, `catalogTitle`, `viewAll`, `viewDetails`, `backToCatalog`, `emptyState`, `repositoryLink`, `liveDemoLink`, `problemTitle`, `roleTitle`, `featuresTitle`, `stackTitle`, `architectureTitle`, `decisionsTitle`, `screenshotsTitle`, `status.active`, `status.completed`, `status.archived`, `status.prototype` |
-| `about` | About section headings | `title`, `educationTitle`, `interestsTitle` |
-| `contact` | Contact section headings & link labels | `title`, `description`, `emailLabel`, `githubLabel`, `linkedinLabel` |
+| `projects` | Catalog & detail section headings/actions | `featuredTitle`, `catalogTitle`, `viewAll`, `viewDetails`, `backToCatalog`, `emptyState`, `repositoryLink`, `liveDemoLink`, `problemTitle`, `roleTitle`, `featuresTitle`, `stackTitle`, `architectureTitle`, `decisionsTitle`, `screenshotsTitle` |
+| `about` | About section headings | `title`, `educationTitle`, `interestsTitle`, `languagesTitle` |
+| `contact` | Contact section headings & link labels | `title`, `description`, `emailLabel`, `githubLabel`, `linkedinLabel`, `locationLabel` |
 | `languageSwitcher` | Language switching accessibility labels | `ariaLabel`, `switchToEs`, `switchToEn` |
 | `theme` | Theme switcher accessibility labels | `toggleLabel`, `switchToDark`, `switchToLight` |
 | `footer` | Minimal footer copy | `copyright` |
@@ -181,8 +177,8 @@ Generated per route and passed to `BaseLayout.astro` → `SeoHead.astro`:
 | `locale` | `Locale` | **Yes** | Sets `<html lang={locale}>` and `og:locale` (`es_ES` / `en_US`). |
 | `title` | `string` | **Yes** | Unique per route and locale (`FR-029`). |
 | `description` | `string` | **Yes** | Unique concise localized meta description (`FR-029`). |
-| `canonicalPath` | `string` | **Yes** | Normalized path with trailing slash (e.g., `/es/projects/blockrent/`), resolved against `Astro.site` for `<link rel="canonical">` (`FR-030`). |
-| `alternates` | `{ es: string; en: string; xDefault: string }` | **Yes** | Absolute URLs for bidirectional `<link rel="alternate" hreflang="...">` (`x-default` points to the `/es/` equivalent) (`FR-030`). |
+| `canonicalPath` | `string` | Optional *(required on indexed pages)* | Normalized path with trailing slash (e.g., `/es/projects/blockrent/`), resolved against `Astro.site` for `<link rel="canonical">` (`FR-030`). Omitted when `noindex === true`. |
+| `alternates` | `{ es: string; en: string; xDefault: string }` | Optional *(required on indexed pages)* | Absolute URLs for bidirectional `<link rel="alternate" hreflang="...">` (`x-default` points to the `/es/` equivalent) (`FR-030`). Omitted when `noindex === true`. |
 | `ogType` | `'website' \| 'article'` | **Yes** | `'website'` for landing/catalog, `'article'` for individual project pages. |
 | `ogImage` | `{ url: string; alt: string }` | Optional | Resolved absolute image URL when a verified project cover or site OG image exists; cleanly omitted if unavailable. |
 | `noindex` | `boolean` | Optional | `true` exclusively on `/404.html` and static redirect fallback pages. |

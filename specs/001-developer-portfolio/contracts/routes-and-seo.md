@@ -11,7 +11,7 @@ All public content routes MUST use trailing slashes (`trailingSlash: 'always'` i
 
 | Route Pattern | Source Template | Static Output Path | HTTP Status | Indexed in Sitemap | Purpose |
 |---|---|---|---|---|---|
-| `/` | Astro i18n root redirect + `vercel.json` redirect | `dist/index.html` + Vercel edge `307` | `307` (Vercel) / `200` meta-refresh (local preview) | **No** | Redirects visitors to default locale `/es/` (`FR-019`). |
+| `/` | `src/pages/index.astro` (explicit `noindex` fallback redirect) + `vercel.json` redirect | `dist/index.html` + Vercel edge `307` | `307` (Vercel) / `200` meta-refresh (local preview) | **No** | Redirects visitors to default locale `/es/` (`FR-019`) with `<meta name="robots" content="noindex, nofollow">` and fallback link. |
 | `/es/` | `src/pages/[lang]/index.astro` | `dist/es/index.html` | `200` | **Yes** | Spanish landing page (Hero, Featured Projects, `#about`, `#contact`). |
 | `/en/` | `src/pages/[lang]/index.astro` | `dist/en/index.html` | `200` | **Yes** | English landing page (Hero, Featured Projects, `#about`, `#contact`). |
 | `/es/projects/` | `src/pages/[lang]/projects/index.astro` | `dist/es/projects/index.html` | `200` | **Yes** | Spanish curated Project Catalog (`F002`). |
@@ -63,8 +63,8 @@ Every indexed page (`/es/`, `/en/`, `/es/projects/`, `/en/projects/`, `/es/proje
    - `og:locale:alternate` (`en_US` or `es_ES`)
    - `og:image` + `og:image:alt` (only when a verified image asset exists; never an empty or placeholder URL)
 
-Non-indexed pages (`/404.html`, static root redirect):
-- Emit `<meta name="robots" content="noindex, nofollow">` and MUST be excluded from `@astrojs/sitemap`.
+Non-indexed pages (`/404.html`, static root redirect `/`):
+- Emit `<meta name="robots" content="noindex, nofollow">`, MUST omit `<link rel="canonical">` and `<link rel="alternate" hreflang="...">`, and MUST be excluded from `@astrojs/sitemap`.
 
 ---
 
@@ -84,5 +84,6 @@ Sitemap: https://<configured-production-domain>/sitemap-index.xml
 ## 5. Custom 404 Contract (Edge Cases)
 
 - Unmatched paths (including slugs of rejected/excluded projects such as `/es/projects/mythos-tcg/` or `/en/projects/isaac-wollok/`) MUST return HTTP `404` and serve `dist/404.html`.
+- `404.html` renders in a clean bilingual shell (minimal brand header + theme toggle, without single-locale Spanish-only nav chrome) and omits canonical/`hreflang` tags while emitting `<meta name="robots" content="noindex, nofollow">`.
 - Without JavaScript, `404.html` displays clear Spanish and English messaging with direct links to `/es/`, `/en/`, `/es/projects/`, and `/en/projects/`.
 - With minimal progressive enhancement, if `window.location.pathname` starts with `/en/`, the page may emphasize the English block first (or vice versa for `/es/`) without hiding recovery links.

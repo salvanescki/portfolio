@@ -104,7 +104,7 @@ specs/001-developer-portfolio/
 ├── contracts/
 │   ├── routes-and-seo.md                # Public URLs, redirects, switcher fallback, SEO/sitemap contract
 │   └── content-and-ui-contracts.md      # YAML entry contract, component boundaries, theme token contract
-└── tasks.md                             # Phase 2 output (/speckit-tasks — NOT created yet)
+└── tasks.md                             # Phase 2 output (/speckit-tasks)
 ```
 
 ### Source Code (repository root)
@@ -149,21 +149,22 @@ specs/001-developer-portfolio/
 │   ├── layouts/
 │   │   └── BaseLayout.astro             # HTML shell, inline anti-FOUC script, SeoHead, skip-link, landmarks
 │   ├── pages/
+│   │   ├── index.astro                  # Explicit static noindex redirect fallback `/` -> `/es/`
 │   │   ├── [lang]/
 │   │   │   ├── index.astro              # /es/ and /en/ (Hero, Featured Projects, #about, #contact)
 │   │   │   └── projects/
 │   │   │       ├── index.astro          # /es/projects/ and /en/projects/ (Full curated catalog)
 │   │   │       └── [slug].astro         # /es/projects/[slug]/ and /en/projects/[slug]/ (Detail view)
-│   │   ├── 404.astro                    # Custom bilingual/locale-aware 404 page
+│   │   ├── 404.astro                    # Custom bilingual 404 page (minimal chrome, noindex)
 │   │   └── robots.txt.ts                # Static endpoint generating robots.txt with dynamic sitemap URL
 │   ├── scripts/
 │   │   └── theme.ts                     # Minimal client toggle & OS preference change listener
 │   ├── styles/
 │   │   ├── tokens.css                   # Semantic Light/Dark CSS custom properties (values deferred to design)
-│   │   └── global.css                   # @import "tailwindcss"; @theme mappings; base a11y & reduced-motion
+│   │   └── global.css                   # @import "tailwindcss"; @theme inline mappings; base a11y & reduced-motion
 │   └── utils/
 │       ├── projects.ts                  # getPublishedProjects(), getFeaturedProjects(), getProjectBySlug()
-│       ├── schemas.ts                   # Exported Zod schemas (shared by content.config.ts & Vitest tests)
+│       ├── schemas.ts                   # createProjectSchema() & developerProfileSchema using astro/zod
 │       └── seo.ts                       # Canonical, bidirectional hreflang, and Open Graph metadata builders
 ├── tests/
 │   ├── unit/
@@ -186,7 +187,7 @@ specs/001-developer-portfolio/
 └── package.json                         # Scripts: dev, build, preview, check, test:unit, test:e2e, validate
 ```
 
-**Structure Decision**: Single-project Astro static layout following Astro 5 conventions (`src/content.config.ts`, `src/pages/[lang]/`, `src/styles/`, `src/i18n/`, `src/utils/`). Keeping `src/utils/schemas.ts` separate from `src/content.config.ts` allows Vitest unit tests to validate the exact production Zod schemas directly without mocking Astro runtime internals.
+**Structure Decision**: Single-project Astro static layout following Astro 5 conventions (`src/content.config.ts`, `src/pages/[lang]/`, `src/styles/`, `src/i18n/`, `src/utils/`). Keeping a `createProjectSchema(imageSchema?)` factory (importing `z` from `astro/zod`) in `src/utils/schemas.ts` allows both `src/content.config.ts` (extending with Astro `image()` fields before applying `.superRefine()`) and Vitest unit tests to validate the exact production Zod schemas directly without adding a standalone `zod` or YAML parser dependency.
 
 ---
 
@@ -198,14 +199,14 @@ Full field definitions, invariants, optional-field omission guarantees, and cura
 
 1. **Single Bilingual Record per Project (`src/content/projects/<slug>.yaml`)**:
    - Loaded via Astro 5's `glob({ pattern: '**/*.yaml', base: './src/content/projects' })`.
-   - Enforces compile-time Spanish/English parity on every project (`name`, `shortDescription`, `description`, `problem`, `features`, `architecture`, `technicalDecisions`, optional `role`, optional `demoNote`, and image `alt`/`caption`) while keeping shared technical metadata (`slug`, `published`, `featured`, `order`, `status`, `technologies`, `repositoryVisibility`, `githubUrl`, `productionUrl`, `coverImage`, `screenshots`) in one authoritative place.
+   - Enforces compile-time Spanish/English parity on every project (`name`, `shortDescription`, `description`, `problem`, `features`, `architecture`, `technicalDecisions`, optional `role`, optional `demoNote`, and image `alt`/`caption`) while keeping shared technical metadata (`slug`, `published`, `featured`, `order`, `technologies`, `repositoryVisibility`, `githubUrl`, `productionUrl`, `coverImage`, `screenshots`) in one authoritative place.
 2. **Strict Editorial Guardrails (Zod `.superRefine()`)**:
    - `repositoryVisibility: 'public'` **requires** a valid `https://github.com/...` URL in `githubUrl`.
    - `repositoryVisibility: 'private'` **prohibits** `githubUrl` (guaranteeing *Similar Game*'s private repositories can never be linked or leaked).
    - `productionUrl` is optional; when provided it MUST be a valid `https://` URL. `demoNote` is permitted **only** when `productionUrl` is present (allowing visitor self-registration context on *Football Player Token Marketplace* and cold-start context on *Similar Game*, while preventing misleading demo copy on *Palabras Encadenadas*).
    - `published: boolean` ensures only explicitly approved projects enter `getPublishedProjects()`, page generation, and sitemap output.
 3. **Graceful Optional-Field Omission**:
-   - Every optional field (`status`, `role`, `githubUrl` for private repos, `productionUrl`, `demoNote`, `coverImage`, `screenshots`) is handled conditionally in `ProjectCard`, `ProjectLinks`, and `ProjectScreenshots` so omitting any combination produces clean semantic HTML with zero empty containers, zero broken `<img>` tags, and zero disabled placeholder buttons (`FR-005`, `FR-006`, `FR-009`, `FR-010`).
+   - Every optional field (`role`, `githubUrl` for private repos, `productionUrl`, `demoNote`, `coverImage`, `screenshots`) is handled conditionally in `ProjectCard`, `ProjectLinks`, and `ProjectScreenshots` so omitting any combination produces clean semantic HTML with zero empty containers, zero broken `<img>` tags, and zero disabled placeholder buttons (`FR-005`, `FR-006`, `FR-009`, `FR-010`).
 
 ---
 
@@ -217,25 +218,25 @@ Full route map and HTTP/SEO contracts are documented in [contracts/routes-and-se
    - `output: 'static'`
    - `trailingSlash: 'always'`
    - `build: { format: 'directory' }`
-   - `i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: true, redirectToDefaultLocale: true } }`
+   - `i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false } }` (paired with explicit `src/pages/index.astro` so `dist/index.html` deterministically emits `<meta name="robots" content="noindex, nofollow">` + meta-refresh/link redirect to `/es/` across both local preview and static hosting)
 2. **Non-Duplicated Dynamic `[lang]` Routes**:
    - `src/pages/[lang]/index.astro` generates `/es/` and `/en/` (Hero + Featured Projects Showcase with primary visual dominance + concise `#about` section + `#contact` section).
    - `src/pages/[lang]/projects/index.astro` generates `/es/projects/` and `/en/projects/` (complete curated catalog; renders clean localized empty-state if zero projects are published).
    - `src/pages/[lang]/projects/[slug].astro` generates `/es/projects/[slug]/` and `/en/projects/[slug]/` strictly from `getPublishedProjects()`.
    - Pages read active locale explicitly from `Astro.params.lang` (validated against `Locales`) rather than relying solely on `Astro.currentLocale` during static pre-rendering.
 3. **Root Redirect & Vercel Static Hosting Alignment**:
-   - Astro's `redirectToDefaultLocale: true` generates `dist/index.html` redirecting `/` → `/es/` (ensuring local `astro preview` and Playwright tests validate `/` cleanly).
+   - An explicit minimal `src/pages/index.astro` generates `dist/index.html` with `<meta name="robots" content="noindex, nofollow">`, an immediate `<meta http-equiv="refresh" content="0;url=/es/">`, and a fallback `<a href="/es/">` link (ensuring local `astro preview` and Playwright tests validate `/` cleanly with `noindex`).
    - `vercel.json` declares `"trailingSlash": true` (matching Astro's `trailingSlash: 'always'`) and a non-permanent edge redirect `{ "source": "/", "destination": "/es/", "permanent": false }` (`HTTP 307`) so production root hits redirect immediately at the edge without locking a permanent `308` before launch.
    - No `@astrojs/vercel` adapter is required for pure static `dist/` delivery.
 4. **Custom 404 Handling**:
-   - `src/pages/404.astro` builds `dist/404.html`, automatically served by Vercel and `astro preview` with HTTP `404` for unknown routes and excluded/rejected project slugs. Displays clean Spanish and English recovery navigation even when JavaScript is disabled.
+   - `src/pages/404.astro` builds `dist/404.html` in a clean bilingual shell (minimal brand header + theme toggle, omitting single-locale Spanish-only nav chrome and omitting canonical/`hreflang` tags while emitting `noindex, nofollow`), automatically served by Vercel and `astro preview` with HTTP `404` for unknown routes and excluded/rejected project slugs. Displays clear Spanish and English recovery navigation even when JavaScript is disabled.
 
 ---
 
 ## Internationalization Strategy
 
 1. **Centralized Typed Dictionaries (`src/i18n/`)**:
-   - `src/i18n/types.ts` defines the canonical `UiDictionary` interface covering navigation, hero actions, project section headings, status badges, about/contact headings, theme/language switcher ARIA labels, footer, and 404 copy.
+   - `src/i18n/types.ts` defines the canonical `UiDictionary` interface covering navigation, hero actions, project section headings, about/contact headings (including `languagesTitle` and `locationLabel`), theme/language switcher ARIA labels, footer, and 404 copy.
    - `src/i18n/es.ts` and `src/i18n/en.ts` implement `UiDictionary` using `satisfies UiDictionary`. Missing or mistyped keys fail TypeScript strict checks immediately.
    - A dedicated Vitest parity test recursively compares keys across `es` and `en` and verifies every leaf string is non-empty.
 2. **Shared Locale-Aware Components**:
@@ -253,7 +254,7 @@ Full route map and HTTP/SEO contracts are documented in [contracts/routes-and-se
 > **Visual Identity Intentionally Deferred**: Exact hex/OKLCH palette values, font family selection, type scale, and spacing scale are **not** finalized in this plan. They will be defined during the dedicated design implementation feature. This plan establishes only the theme architecture, CSS variable contract, and zero-FOUC persistence mechanism.
 
 1. **Semantic CSS Variables + Tailwind CSS v4 (`src/styles/tokens.css`, `src/styles/global.css`)**:
-   - Define semantic tokens (`--color-bg`, `--color-surface`, `--color-surface-subtle`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-border-strong`, `--color-accent`, `--color-accent-contrast`, `--color-focus-ring`, `--font-sans`, `--font-mono`, `--transition-fast`) mapped into Tailwind CSS v4 via `@theme`.
+   - Define distinct source custom properties in `tokens.css` (`--bg`, `--surface`, `--surface-subtle`, `--text`, `--text-muted`, `--border`, `--border-strong`, `--accent`, `--accent-contrast`, `--focus-ring`, `--font-body`, `--font-code`, `--transition-fast`) and bind them into Tailwind CSS v4 utilities via `@theme inline` in `global.css` (`--color-bg: var(--bg)`, ..., `--color-muted: var(--text-muted)`, `--font-sans: var(--font-body)`, `--font-mono: var(--font-code)`), avoiding circular CSS variable references and ensuring runtime theme overrides cascade cleanly.
    - `:root` sets Light defaults (`color-scheme: light`); `@media (prefers-color-scheme: dark)` applies Dark tokens when `:root:not([data-theme="light"])` (enabling zero-JS OS-theme compliance); explicit `[data-theme="light"]` and `[data-theme="dark"]` selectors override OS preference when set.
    - `@media (prefers-reduced-motion: reduce)` zeroes non-essential transitions globally (`NFR-003`).
 2. **Zero-FOUC Inline Initialization (`BaseLayout.astro`)**:
@@ -277,7 +278,7 @@ Verification prioritizes real user-facing quality attributes (`Constitution VIII
 |---|---|---|
 | **1. Static Analysis & Type Safety** | `astro check` (`@astrojs/check`) + `tsc --noEmit` | Strict TypeScript checking (`strict: true`), Astro template prop types, Content Collection schema type generation. |
 | **2. Production Build Validation** | `astro build` | Verifies Content Layer Zod parsing, local image resolution/optimization, static route generation (`/es/`, `/en/`, `/projects/`, `/projects/[slug]/`, `/404.html`), `robots.txt`, and `@astrojs/sitemap` output. |
-| **3. Unit, Schema, i18n & Component Tests** | `vitest` (+ Astro Container API) | • Project Zod schema invariants (public requires GitHub URL, private forbids GitHub URL, `demoNote` requires `productionUrl`, malformed URLs fail, missing ES/EN fails).<br>• Bilingual UI dictionary key parity & non-empty values.<br>• Route switcher & graceful fallback helpers.<br>• SEO metadata builder (canonical, bidirectional `hreflang`, `x-default`, OG tags).<br>• Astro Container rendering of `ProjectCard`, `ProjectLinks`, `ProjectScreenshots` verifying clean optional-field omissions and zero broken images. |
+| **3. Unit, Schema, i18n & Component Tests** | `vitest` (+ Astro Container API) | • Project Zod schema invariants via TypeScript fixtures + on-disk YAML filename/exclusion checks (YAML parsing validated by `astro sync && astro build` with zero extra parser dependency): public requires GitHub URL, private forbids GitHub URL, `demoNote` requires `productionUrl`, malformed URLs fail, missing ES/EN fails.<br>• Bilingual UI dictionary key parity & non-empty values.<br>• Route switcher & graceful fallback helpers.<br>• SEO metadata builder (canonical, bidirectional `hreflang`, `x-default`, OG tags, `noindex` omission of canonical/`hreflang`).<br>• Astro Container rendering of `ProjectCard`, `ProjectLinks`, `ProjectScreenshots` verifying both clean optional-field omissions AND positive fixture `<Image />` rendering + empty-catalog state. |
 | **4. E2E, Accessibility, Responsive & SEO Verification** | `@playwright/test` + `@axe-core/playwright` (against `astro preview` on `dist/`) | • **Routing & i18n**: `/` → `/es/`, all 6 route patterns, slug-preserving language switching, 404 on unknown/rejected slugs.<br>• **Theme**: OS dark/light cold load with zero FOUC, persistence across navigation & language switches, blocked `localStorage` resilience, no-JS readability.<br>• **Accessibility (`SC-006`)**: `axe-core` (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`) with 0 critical/serious violations across all routes in **both Light and Dark themes**; keyboard-only Tab traversal & visible focus indicators; single `<h1>` & sequential headings; `prefers-reduced-motion: reduce`.<br>• **Responsive (`SC-007`)**: Zero horizontal overflow (`scrollWidth <= innerWidth`) and visible interactive controls at `375px` (mobile), `768px` (tablet), and `1280px` (desktop) in both locales and themes.<br>• **SEO (`SC-008`)**: Unique `<title>` & `<meta name="description">`, self-referencing canonical, bidirectional `hreflang` + `x-default`, Open Graph tags, `robots.txt` referencing sitemap, and sitemap covering 100% of published localized pages and 0 excluded/unpublished/404 routes. |
 
 *(Manual visual polish and Core Web Vitals / Lighthouse spot-check will be executed during the design implementation and pre-launch phases.)*
@@ -308,7 +309,7 @@ Triggered on every `pull_request` targeting `main` and every `push` to `main`:
 - **Production Domain & `SITE_URL` Strategy**:
   - The final custom domain has **not** been decided yet; do **not** invent or hardcode a custom domain.
   - Initially, the project may deploy to and serve from the Vercel-provided `*.vercel.app` production domain.
-  - Keep Astro's `site` setting in `astro.config.mjs` wired to a `SITE_URL` environment/configuration strategy so it resolves cleanly to the actual production URL (initially the real `*.vercel.app` URL, and later a custom domain if adopted without code refactoring).
+  - Keep Astro's `site` setting in `astro.config.mjs` wired to `process.env.SITE_URL ?? (process.env.VERCEL_URL ? \`https://${process.env.VERCEL_URL}\` : 'http://localhost:4321')` so Production always uses the explicit `SITE_URL` (initially the real `*.vercel.app` production URL, and later a custom domain without code refactoring) while Vercel Preview Deployments emit their real preview origin instead of `localhost:4321`.
   - **SEO Origin Requirement**: Canonical URLs, bidirectional `hreflang` links (`es`, `en`, `x-default`), `@astrojs/sitemap` entries, and `robots.txt` (`Sitemap:` directive) MUST always emit the actual final production URL.
 - **Vercel Configuration**:
   - Framework Preset: `Astro` (auto-detected)
@@ -377,7 +378,7 @@ Per **Constitution Principle VII (Agent Boundaries)** and the **Dependency Polic
 
 These items are **explicitly tracked** (zero fabrication per `Constitution VI`) and must be resolved prior to or during the relevant upcoming phase:
 
-1. **Visual Identity & Design Tokens (`DEFERRED BY DESIGN`)**: Exact color palette (Light & Dark WCAG 2.1 AA pairs), typography families, type scale, spacing scale, and card fallback geometry will be finalized in the upcoming **design implementation feature**. Initial scaffolding will use neutral accessible placeholder token values strictly until design sign-off.
+1. **Visual Identity & Design Tokens (`DEFERRED BY DESIGN`)**: Exact color palette (Light & Dark WCAG 2.1 AA pairs), typography families, type scale, spacing scale, and card fallback geometry will be finalized in the upcoming **design implementation feature**. Initial scaffolding will use neutral accessible placeholder token values strictly until design sign-off. Production Launch (`T058` `[MANUAL]`) may either deploy a functional minimalist v1 first or wait until the design feature is merged (developer's decision at merge time).
 2. **Custom Production Domain (`OPEN — INITIAL *.vercel.app ALLOWED`)**: The final custom domain has not yet been decided and must not be invented. Initially, the project may launch on the Vercel-provided `*.vercel.app` production domain, keeping Astro's `site` configuration and `SITE_URL` environment/configuration strategy ready to adopt the actual final production URL so canonical URLs, `hreflang`, sitemap, and `robots.txt` always use the final production URL.
 3. **Approved Project Screenshots (`PENDING EDITORIAL ASSET`)**: Real, non-destructive, non-sensitive screenshots for the 6 approved projects remain optional and have not yet been captured or approved by the developer (`research.md` Section 4). The schema and UI cleanly support omitting `coverImage` and `screenshots` until approved captures are added.
 4. **Default Entry Locale Confirmation (`ASSUMED: /es/`)**: Root `/` redirects to `/es/` per `spec.md` Assumptions. Isolated in `src/i18n/config.ts`, `astro.config.mjs`, and `vercel.json` so switching to `/en/` before launch is a 3-line configuration change if preferred.
