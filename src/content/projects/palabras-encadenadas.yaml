@@ -48,3 +48,16 @@ technicalDecisions:
     - "Clear split between immediate local rule validation and remote dictionary lookup to provide instant feedback and avoid redundant requests."
 repositoryVisibility: public
 githubUrl: "https://github.com/salvanescki/unq-ui-nicolas-salvanescki-trabajo-final"
+coverImage:
+  image: "../../assets/projects/palabras-encadenadas/start-screen.png"
+  alt:
+    es: "Pantalla de inicio de Palabras Encadenadas mostrando las reglas del juego, el campo de nombre de jugador y los botones de inicio y leaderboard"
+    en: "Palabras Encadenadas start screen showing game rules, player name input, and buttons to start a match or view the leaderboard"
+screenshots:
+  - image: "../../assets/projects/palabras-encadenadas/start-screen.png"
+    alt:
+      es: "Pantalla principal de Palabras Encadenadas con las reglas de encadenamiento, turnos de 15 segundos y acceso al ranking"
+      en: "Palabras Encadenadas main screen presenting chaining rules, 15-second turn limits, and leaderboard access"
+    caption:
+      es: "Pantalla de inicio construida con React 19, TypeScript y CSS puro sin librerías de UI."
+      en: "Start screen built with React 19, TypeScript, and pure custom CSS with zero UI libraries."

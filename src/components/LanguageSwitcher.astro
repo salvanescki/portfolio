@@ -12,26 +12,59 @@ const { locale, targetUrl, targetLocale } = Astro.props;
 const resolvedTarget: Locale = targetLocale ?? getOtherLocale(locale);
 const dict = getDictionary(locale);
 
-const ariaLabel =
+const switchAriaLabel =
+  resolvedTarget === 'en'
+    ? `${dict.languageSwitcher.shortLabelEn} — ${dict.languageSwitcher.switchToEn}`
+    : `${dict.languageSwitcher.shortLabelEs} — ${dict.languageSwitcher.switchToEs}`;
+
+const switchTitle =
   resolvedTarget === 'en'
     ? dict.languageSwitcher.switchToEn
     : dict.languageSwitcher.switchToEs;
-
-const shortLabel =
-  resolvedTarget === 'en'
-    ? dict.languageSwitcher.shortLabelEn
-    : dict.languageSwitcher.shortLabelEs;
-
-const accessibleLabel = `${shortLabel} — ${ariaLabel}`;
 ---
 
-<a
-  href={targetUrl}
-  hreflang={resolvedTarget}
-  lang={resolvedTarget}
-  aria-label={accessibleLabel}
-  title={ariaLabel}
-  class="inline-flex items-center justify-center rounded-md border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-semibold tracking-wide text-text transition-colors hover:bg-surface-subtle"
+<div
+  role="group"
+  aria-label={dict.languageSwitcher.ariaLabel}
+  class="inline-flex items-center rounded-md border border-border-strong bg-surface p-0.5 text-xs font-semibold tracking-wide"
 >
-  {shortLabel}
-</a>
+  {locale === 'es' ? (
+    <>
+      <span
+        aria-current="true"
+        class="rounded-xs bg-accent px-2 py-1 text-accent-contrast"
+      >
+        {dict.languageSwitcher.shortLabelEs}
+      </span>
+      <a
+        href={targetUrl}
+        hreflang="en"
+        lang="en"
+        aria-label={switchAriaLabel}
+        title={switchTitle}
+        class="rounded-xs px-2 py-1 text-muted no-underline transition-colors hover:bg-surface-subtle hover:text-text"
+      >
+        {dict.languageSwitcher.shortLabelEn}
+      </a>
+    </>
+  ) : (
+    <>
+      <a
+        href={targetUrl}
+        hreflang="es"
+        lang="es"
+        aria-label={switchAriaLabel}
+        title={switchTitle}
+        class="rounded-xs px-2 py-1 text-muted no-underline transition-colors hover:bg-surface-subtle hover:text-text"
+      >
+        {dict.languageSwitcher.shortLabelEs}
+      </a>
+      <span
+        aria-current="true"
+        class="rounded-xs bg-accent px-2 py-1 text-accent-contrast"
+      >
+        {dict.languageSwitcher.shortLabelEn}
+      </span>
+    </>
+  )}
+</div>

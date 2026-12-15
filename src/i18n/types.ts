@@ -13,7 +13,6 @@ export interface UiDictionary {
     ariaLabel: string;
   };
   hero: {
-    viewProjects: string;
     contactMe: string;
     githubLabel: string;
     linkedinLabel: string;

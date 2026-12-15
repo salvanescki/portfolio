@@ -48,3 +48,8 @@ technicalDecisions:
     - "Factory-based separation (ProgramaFactory) between CSV batch evaluation and single PNG image classification."
 repositoryVisibility: public
 githubUrl: "https://github.com/salvanescki/tpProgConcurrente"
+coverImage:
+  image: "../../assets/projects/knn-mnist/mnist-dataset.png"
+  alt:
+    es: "Muestra en alta definición de dígitos manuscritos reales del dataset MNIST (del 0 al 9) utilizados para clasificación K-NN"
+    en: "High-definition grid of genuine handwritten digits (0 through 9) from the MNIST dataset used for K-NN classification"

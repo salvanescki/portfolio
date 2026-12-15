@@ -64,3 +64,30 @@ technicalDecisions:
     - "Modular frontend synchronization services with versioned checks to prevent client store race conditions."
 repositoryVisibility: public
 githubUrl: "https://github.com/CrisIanBech/unq-blockchain"
+coverImage:
+  image: "../../assets/projects/blockrent/map-search.jpg"
+  alt:
+    es: "Buscador geoespacial de propiedades de BlockRent con mapa interactivo, filtros por tipo de inmueble y listado en USDC"
+    en: "BlockRent geospatial property search showing interactive map, property type filters, and USDC listings"
+screenshots:
+  - image: "../../assets/projects/blockrent/map-search.jpg"
+    alt:
+      es: "Mapa interactivo de búsqueda de propiedades en Buenos Aires con filtros y tarjetas de inmuebles"
+      en: "Interactive Buenos Aires property search map with filters and property cards"
+    caption:
+      es: "Búsqueda geoespacial de propiedades disponibles con filtros por categoría y valor mensual en USDC."
+      en: "Geospatial discovery of available properties with category filters and monthly USDC pricing."
+  - image: "../../assets/projects/blockrent/properties-payments.jpg"
+    alt:
+      es: "Panel de propiedades de BlockRent con contratos activos y panel lateral de historial de pagos on-chain"
+      en: "BlockRent properties dashboard showing active rental contracts and on-chain payment history drawer"
+    caption:
+      es: "Gestión de propiedades, contratos activos, retiro de fondos e historial de pagos con hashes de transacción."
+      en: "Property management, active leases, fund withdrawals, and payment history with transaction hashes."
+  - image: "../../assets/projects/blockrent/smartlock.png"
+    alt:
+      es: "Vista Smartlock de BlockRent para apertura de cerradura virtual NFC vinculada al contrato de alquiler on-chain"
+      en: "BlockRent Smartlock interface for token-gated NFC virtual lock access linked to an active on-chain lease"
+    caption:
+      es: "Interfaz Smartlock que verifica la llave vinculada al contrato on-chain para habilitar el acceso."
+      en: "Smartlock interface verifying the lease-linked on-chain key for token-gated property access."

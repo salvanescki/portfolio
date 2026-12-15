@@ -51,3 +51,30 @@ technicalDecisions:
     - "Handling pagination and effect cleanup cancellation when fetching Google Classroom submissions to avoid stale state updates."
 repositoryVisibility: public
 githubUrl: "https://github.com/sd-extraescolar/extraescolar-web-app"
+coverImage:
+  image: "../../assets/projects/extraescolar/metrics-dashboard.png"
+  alt:
+    es: "Tablero de métricas de Extraescolar con tarjetas KPI, selector de cohorte y gráficos Recharts de entregas totales, por tarea y por célula"
+    en: "Extraescolar metrics dashboard featuring KPI cards, cohort selector, and Recharts visualizations for total, per-assignment, and per-cell submissions"
+screenshots:
+  - image: "../../assets/projects/extraescolar/metrics-dashboard.png"
+    alt:
+      es: "Vista de métricas y estadísticas de entregas de Extraescolar con gráfico de dona y barras horizontales apiladas en Recharts"
+      en: "Extraescolar submission metrics view showing Recharts donut and stacked horizontal bar charts"
+    caption:
+      es: "Tablero de estadísticas y métricas de entregas (mi contribución en Nerdearla Vibeathon 2025)."
+      en: "Submission stats and metrics dashboard (my contribution during Nerdearla Vibeathon 2025)."
+  - image: "../../assets/projects/extraescolar/course-dashboard.png"
+    alt:
+      es: "Dashboard general del curso en Extraescolar con tarjetas resumen de promedio global, asistencia, estudiantes, tareas y distribución de notas"
+      en: "Extraescolar course overview dashboard showing summary KPI cards and grade distribution chart"
+    caption:
+      es: "Resumen general del curso con promedio global y distribución de calificaciones por rangos."
+      en: "Course overview dashboard showing global average and grade distribution ranges."
+  - image: "../../assets/projects/extraescolar/welcome.png"
+    alt:
+      es: "Pantalla de bienvenida de Extraescolar con acceso mediante inicio de sesión con Google Classroom"
+      en: "Extraescolar welcome screen with Google Classroom sign-in entry"
+    caption:
+      es: "Pantalla de bienvenida e integración de acceso con Google Classroom."
+      en: "Welcome screen and Google Classroom sign-in entry."

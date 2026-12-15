@@ -16,8 +16,7 @@ export const en = {
     ariaLabel: 'Primary navigation',
   },
   hero: {
-    viewProjects: 'View projects',
-    contactMe: 'Contact',
+    contactMe: 'Get in touch',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
   },

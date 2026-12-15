@@ -72,3 +72,23 @@ productionUrl: "https://dapps2026-grupo-q.vercel.app/"
 demoNote:
   es: "La aplicación requiere iniciar sesión para acceder a las vistas autenticadas; quienes visiten la demo pueden registrar su propia cuenta desde /register."
   en: "Authentication is required to access the main views; visitors can register their own account at /register to explore the live application."
+coverImage:
+  image: "../../assets/projects/football-token-marketplace/player-catalog.png"
+  alt:
+    es: "Catálogo de jugadores de Football Player Token Marketplace con búsqueda, filtros y fichas de futbolistas de las cinco grandes ligas europeas"
+    en: "Football Player Token Marketplace player catalog showing search, filters, and player cards across Europe's top five leagues"
+screenshots:
+  - image: "../../assets/projects/football-token-marketplace/player-catalog.png"
+    alt:
+      es: "Vista del catálogo de jugadores de las cinco grandes ligas europeas con búsqueda y etiquetas de posición"
+      en: "Player catalog view across Europe's top five leagues with search and position tags"
+    caption:
+      es: "Catálogo de jugadores con búsqueda en tiempo real, filtros y escudos por liga y club."
+      en: "Player catalog featuring real-time search, filters, and league/club badges."
+  - image: "../../assets/projects/football-token-marketplace/team-of-the-week.png"
+    alt:
+      es: "Vista del Equipo de la Semana mostrando el once ideal en formación táctica 4-3-3 con puntuaciones de valuación"
+      en: "Team of the Week view displaying the top-rated starting eleven in a 4-3-3 tactical formation with valuation scores"
+    caption:
+      es: "Equipo de la Semana calculado a partir de las valuaciones semanales en formación 4-3-3."
+      en: "Team of the Week computed from weekly valuations in a 4-3-3 formation."

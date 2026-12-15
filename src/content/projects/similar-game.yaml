@@ -60,3 +60,16 @@ productionUrl: "https://similar-web-app-production.up.railway.app/"
 demoNote:
   es: "La demo se encuentra desplegada en Railway y puede tardar unos segundos en responder en la primera solicitud tras inactividad."
   en: "The live demo is hosted on Railway and may take a few seconds to wake up on the first request after inactivity."
+coverImage:
+  image: "../../assets/projects/similar-game/gameplay.png"
+  alt:
+    es: "Interfaz de partida activa en Similar Game mostrando el ranking ordenado por proximidad semántica y el panel de chat con intentos"
+    en: "Active Similar Game session showing the semantic proximity ranking list and chat-style guess panel"
+screenshots:
+  - image: "../../assets/projects/similar-game/gameplay.png"
+    alt:
+      es: "Partida en vivo de Similar Game con palabras clasificadas por cercanía semántica y respuestas en tiempo real"
+      en: "Live Similar Game match with words ordered by semantic proximity and real-time feedback"
+    caption:
+      es: "Partida en vivo mostrando intentos ordenados por ranking de proximidad semántica precomputado en Redis."
+      en: "Live match displaying guesses ranked by semantic proximity precomputed into Redis."
