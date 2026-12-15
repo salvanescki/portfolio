@@ -20,6 +20,14 @@ const INDEXED_ROUTES = [
   '/en/projects/palabras-encadenadas/',
   '/es/projects/extraescolar/',
   '/en/projects/extraescolar/',
+  '/es/projects/mythos-tcg/',
+  '/en/projects/mythos-tcg/',
+  '/es/projects/stranded-sun/',
+  '/en/projects/stranded-sun/',
+  '/es/projects/time-climber/',
+  '/en/projects/time-climber/',
+  '/es/projects/we-dont-lie-corp/',
+  '/en/projects/we-dont-lie-corp/',
 ] as const;
 
 test.describe('SEO metadata, sitemap, robots.txt, and asset/JS efficiency', () => {
@@ -115,7 +123,7 @@ test.describe('SEO metadata, sitemap, robots.txt, and asset/JS efficiency', () =
     }
   });
 
-  test('serves valid robots.txt and sitemap covering all 16 published routes and 0 excluded routes', async ({
+  test('serves valid robots.txt and sitemap covering all 24 published routes and 0 excluded routes', async ({
     request,
   }) => {
     const robotsRes = await request.get('/robots.txt');
@@ -139,7 +147,7 @@ test.describe('SEO metadata, sitemap, robots.txt, and asset/JS efficiency', () =
     );
 
     expect(locMatches.sort()).toEqual([...INDEXED_ROUTES].sort());
-    expect(sitemapXml).not.toMatch(/mythos|isaac|wollok|404/i);
+    expect(sitemapXml).not.toMatch(/isaac|wollok|404/i);
   });
 
   test('makes zero external runtime API requests and stays within minimal client JS budget', async ({

@@ -17,6 +17,14 @@ const ALL_PUBLIC_ROUTES = [
   '/en/projects/palabras-encadenadas/',
   '/es/projects/extraescolar/',
   '/en/projects/extraescolar/',
+  '/es/projects/mythos-tcg/',
+  '/en/projects/mythos-tcg/',
+  '/es/projects/stranded-sun/',
+  '/en/projects/stranded-sun/',
+  '/es/projects/time-climber/',
+  '/en/projects/time-climber/',
+  '/es/projects/we-dont-lie-corp/',
+  '/en/projects/we-dont-lie-corp/',
 ];
 
 test.describe('WCAG 2.1 AA accessibility, keyboard navigation, and reduced motion', () => {

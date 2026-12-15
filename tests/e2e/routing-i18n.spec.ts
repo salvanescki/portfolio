@@ -7,6 +7,18 @@ const APPROVED_SLUGS = [
   'knn-mnist',
   'palabras-encadenadas',
   'extraescolar',
+  'mythos-tcg',
+  'stranded-sun',
+  'time-climber',
+  'we-dont-lie-corp',
+] as const;
+
+const PRIVATE_REPO_SLUGS = [
+  'similar-game',
+  'mythos-tcg',
+  'stranded-sun',
+  'time-climber',
+  'we-dont-lie-corp',
 ] as const;
 
 const NO_DEMO_SLUGS = [
@@ -24,7 +36,7 @@ test.describe('Routing, bilingual switching, hierarchy, and editorial integrity'
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
-  test('serves HTTP 200 across all 16 published localized routes', async ({
+  test('serves HTTP 200 across all 24 published localized routes', async ({
     request,
   }) => {
     const routes = [
@@ -102,7 +114,6 @@ test.describe('Routing, bilingual switching, hierarchy, and editorial integrity'
     page,
   }) => {
     const missingPaths = [
-      '/es/projects/mythos-tcg/',
       '/en/projects/isaac-wollok/',
       '/es/projects/non-existent-project/',
     ];
@@ -124,32 +135,31 @@ test.describe('Routing, bilingual switching, hierarchy, and editorial integrity'
   }) => {
     // Catalog excludes rejected projects and enforces per-card link rules
     await page.goto('/es/projects/');
-    await expect(page.locator('[data-project-card]')).toHaveCount(6);
-    await expect(page.locator('[data-project-card="mythos-tcg"]')).toHaveCount(
-      0,
-    );
+    await expect(page.locator('[data-project-card]')).toHaveCount(10);
     await expect(
       page.locator('[data-project-card="isaac-wollok"]'),
     ).toHaveCount(0);
 
-    // Similar Game card has zero GitHub links and includes verified Railway demo
+    // Private-repository projects have zero GitHub links and keep their verified live/playable URLs
+    for (const slug of PRIVATE_REPO_SLUGS) {
+      const card = page.locator(`[data-project-card="${slug}"]`);
+      await expect(card.locator('a[href*="github.com"]')).toHaveCount(0);
+    }
+
     const similarCard = page.locator('[data-project-card="similar-game"]');
-    await expect(similarCard.locator('a[href*="github.com"]')).toHaveCount(0);
     await expect(
       similarCard.locator(
         'a[href="https://similar-web-app-production.up.railway.app/"]',
       ),
     ).toBeVisible();
 
-    // Similar Game detail page main content has zero GitHub links and includes live demo + note
-    await page.goto('/en/projects/similar-game/');
-    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
-    await expect(
-      page.locator(
-        'main a[href="https://similar-web-app-production.up.railway.app/"]',
-      ),
-    ).toBeVisible();
-    await expect(page.locator('main [data-demo-note]')).toBeVisible();
+    for (const slug of PRIVATE_REPO_SLUGS) {
+      await page.goto(`/en/projects/${slug}/`);
+      await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+      await expect(
+        page.locator('main a', { hasText: /Live Demo/i }),
+      ).toHaveCount(1);
+    }
 
     // Football Player Token Marketplace has public GitHub + Vercel demo + self-registration note
     await page.goto('/es/projects/football-token-marketplace/');

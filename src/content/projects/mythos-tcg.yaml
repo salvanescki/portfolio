@@ -1,0 +1,71 @@
+published: true
+featured: false
+order: 7
+name:
+  es: "MythosTCG"
+  en: "MythosTCG"
+shortDescription:
+  es: "Sitio web promocional y mapa interactivo de tiendas físicas para el juego de cartas coleccionables Mythos TCG, desarrollado con React, TypeScript y OpenLayers."
+  en: "Promotional website and interactive physical store locator map for the Mythos Trading Card Game (TCG), built with React, TypeScript, and OpenLayers."
+description:
+  es: "Aplicación web estática para Mythos TCG que combina una landing modular con información de expansiones, productos, rarezas de cartas y novedades junto a un localizador interactivo de comercios físicos con mapa OpenLayers, geolocalización y cálculo de distancias."
+  en: "Static web application for Mythos TCG combining a modular landing page covering expansions, products, card rarity tiers, and news with an interactive physical store locator built on OpenLayers featuring geolocation and distance calculation."
+problem:
+  es: "Presentar el universo y catálogo de productos de Mythos TCG mientras se facilita a los jugadores encontrar tiendas físicas cercanas mediante un mapa interactivo con filtros y cálculo de distancia."
+  en: "Presenting the Mythos TCG catalog and game overview while helping players locate nearby physical game stores through an interactive filterable map with distance calculation."
+role:
+  es: "Integración de enrutamiento con React Router y refactorización/migración de la sección del mapa interactivo de tiendas con OpenLayers (en un equipo de 3 desarrolladores)."
+  en: "React Router navigation integration and refactoring/migration of the interactive OpenLayers store locator map section (within a 3-developer team)."
+technologies:
+  - "React 18"
+  - "TypeScript"
+  - "Vite 5"
+  - "React Router 7"
+  - "OpenLayers"
+  - "Framer Motion"
+  - "Playwright"
+features:
+  es:
+    - "Landing promocional modular con secciones de presentación, resumen, contador de cartas, niveles de rareza, expansiones, productos, novedades y vista previa de tiendas."
+    - "Mapa interactivo de tiendas (/map) basado en OpenLayers (ol + ol-ext) con marcadores personalizados y navegación directa a comercios."
+    - "Geolocalización del usuario, cálculo de distancia hacia tiendas físicas, modal de filtrado y listado interactivo de locales."
+    - "Prueba smoke automatizada con Playwright verificando el renderizado inicial y la navegación hacia el mapa."
+  en:
+    - "Modular promotional landing page covering hero, overview, card counter, rarity tiers, expansions, products, news, and a stores preview."
+    - "Interactive store locator map (/map) built with OpenLayers (ol + ol-ext) displaying custom store markers and direct shop navigation."
+    - "User geolocation, distance calculation to physical stores, filtering modal, and an interactive store list sidebar."
+    - "Automated Playwright smoke test verifying initial hero rendering and navigation to the store map."
+architecture:
+  es: "Aplicación frontend estática en React 18 + TypeScript organizada por funcionalidades bajo módulos independientes, con precarga de imágenes, mapeadores de estilos y features de OpenLayers y despliegue continuo en Netlify."
+  en: "Static React 18 + TypeScript frontend structured around modular feature directories, image preloading utilities, custom OpenLayers feature/style mappers, and static deployment on Netlify."
+technicalDecisions:
+  es:
+    - "Uso de OpenLayers sobre mapas vectoriales/raster abiertos para renderizar marcadores de tiendas y controles de geolocalización sin dependencias propietarias de mapas."
+    - "Separación entre el flujo promocional (/) y el localizador interactivo (/map) mediante React Router para mantener clara la navegación y aislar la carga del mapa."
+    - "Encapsulación del cálculo de distancias y geolocalización en utilidades y hooks dedicados independientes de la interfaz."
+  en:
+    - "Adopting OpenLayers for store markers and geolocation controls without proprietary mapping vendor lock-in."
+    - "Separating the promotional landing view (/) from the interactive store locator (/map) via React Router to keep navigation clean and isolate map rendering."
+    - "Encapsulating user geolocation and distance computation inside dedicated hooks and utility functions decoupled from UI components."
+repositoryVisibility: private
+productionUrl: "https://celebrated-daifuku-90d995.netlify.app/"
+coverImage:
+  image: "../../assets/projects/mythos-tcg/landing.png"
+  alt:
+    es: "Pantalla principal de MythosTCG mostrando cartas ilustradas y la navegación hacia el mapa de tiendas"
+    en: "MythosTCG landing screen displaying illustrated cards and navigation to the store locator map"
+screenshots:
+  - image: "../../assets/projects/mythos-tcg/landing.png"
+    alt:
+      es: "Vista principal de MythosTCG con cartas destacadas y barra de navegación"
+      en: "MythosTCG hero view with featured trading cards and navigation bar"
+    caption:
+      es: "Landing promocional de MythosTCG con cartas destacadas y acceso al mapa de tiendas."
+      en: "MythosTCG promotional landing page with featured cards and store map navigation."
+  - image: "../../assets/projects/mythos-tcg/store-map.png"
+    alt:
+      es: "Mapa interactivo de MythosTCG construido con OpenLayers mostrando tiendas físicas y tarjetas de locales"
+      en: "MythosTCG interactive OpenLayers map displaying physical game stores and shop cards"
+    caption:
+      es: "Mapa interactivo en OpenLayers (/map) con búsqueda, geolocalización y listado de tiendas."
+      en: "Interactive OpenLayers store locator map (/map) with search, geolocation, and store list."

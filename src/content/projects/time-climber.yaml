@@ -1,0 +1,65 @@
+published: true
+featured: false
+order: 9
+name:
+  es: "Time Climber"
+  en: "Time Climber"
+shortDescription:
+  es: "Videojuego 2D de plataformas y puzles desarrollado de forma individual en Godot para Brackeys Game Jam 2020.2, jugable en navegador."
+  en: "Solo 2D platformer and puzzle game built in Godot for Brackeys Game Jam 2020.2, playable directly in the browser."
+description:
+  es: "Videojuego 2D individual creado para Brackeys Game Jam 2020.2. El jugador interpreta a un astronauta perdido en el espacio que debe ascender a través de plataformas y estructuras para encontrar el portal de regreso a casa."
+  en: "Solo 2D game created for Brackeys Game Jam 2020.2. Players guide an astronaut lost in space who must climb across platforms and curious structures to locate a portal back home."
+problem:
+  es: "Construir de principio a fin un juego 2D de plataformas y puzles jugable en navegador de forma completamente individual dentro del plazo de la Brackeys Game Jam 2020.2."
+  en: "Building an end-to-end browser-playable 2D platformer/puzzle game entirely solo within the Brackeys Game Jam 2020.2 deadline."
+role:
+  es: "Desarrollo integral individual (Brackeys Game Jam 2020.2)."
+  en: "Full solo development (Brackeys Game Jam 2020.2)."
+technologies:
+  - "Godot"
+  - "HTML5"
+features:
+  es:
+    - "Jugabilidad 2D de plataformas verticales y puzles con estética pixel art espacial."
+    - "Escenarios con plataformas y estructuras interiores a explorar hasta alcanzar el portal de regreso."
+    - "Exportación HTML5 ejecutable directamente en el navegador desde itch.io."
+  en:
+    - "Vertical 2D platforming and puzzle gameplay with space pixel-art aesthetics."
+    - "Multi-area platform and interior structure traversal leading toward the return portal."
+    - "HTML5 web build playable directly in the browser on itch.io."
+architecture:
+  es: "Juego 2D implementado en Godot con escenas de niveles, física de plataformas y exportación HTML5 publicada en itch.io."
+  en: "2D game built in Godot using scene-based level composition, 2D platforming physics, and HTML5 web export hosted on itch.io."
+technicalDecisions:
+  es:
+    - "Diseño compacto y enfocado en una mecánica clara de ascenso vertical para completar diseño, arte y programación en solitario durante la jam."
+    - "Exportación directa a HTML5 en Godot para eliminar barreras de descarga y permitir prueba inmediata en navegador."
+  en:
+    - "Scoping tightly around vertical traversal and puzzle progression to finish design, art, and programming solo within the jam window."
+    - "Targeting Godot's HTML5 export so players can launch the game immediately in the browser without downloads."
+repositoryVisibility: private
+productionUrl: "https://nikkocai.itch.io/time-climber"
+demoNote:
+  es: "Jugable directamente en el navegador en HTML5 desde itch.io."
+  en: "Playable directly in the browser (HTML5) on itch.io."
+coverImage:
+  image: "../../assets/projects/time-climber/screen-2.png"
+  alt:
+    es: "Captura de Time Climber mostrando al astronauta explorando el interior de una estructura espacial en pixel art"
+    en: "Time Climber screenshot showing the astronaut exploring the interior of a pixel-art space structure"
+screenshots:
+  - image: "../../assets/projects/time-climber/screen-1.png"
+    alt:
+      es: "Vista de plataformas en el espacio en Time Climber con el personaje astronauta en pixel art"
+      en: "Space platforming view in Time Climber featuring the pixel-art astronaut character"
+    caption:
+      es: "Ascenso por plataformas espaciales en pixel art."
+      en: "Vertical space platforming in pixel art."
+  - image: "../../assets/projects/time-climber/screen-2.png"
+    alt:
+      es: "Interior de una estructura espacial en Time Climber con personaje y elementos interactivos"
+      en: "Interior of a space structure in Time Climber with character and interactive elements"
+    caption:
+      es: "Exploración de estructuras y puzles camino al portal de regreso."
+      en: "Exploring structures and puzzles on the way to the return portal."
