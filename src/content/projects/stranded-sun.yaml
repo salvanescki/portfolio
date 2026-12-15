@@ -1,0 +1,58 @@
+published: true
+featured: false
+order: 8
+name:
+  es: "Stranded Sun"
+  en: "Stranded Sun"
+shortDescription:
+  es: "Videojuego 2D roguelite shooter en Godot para Godot Wild Jam #48 (temática Moon), jugable directamente en el navegador en HTML5."
+  en: "2D roguelite shooter built in Godot for Godot Wild Jam #48 (theme: Moon), playable directly in the browser via HTML5."
+description:
+  es: "Juego corto de acción y exploración creado en equipo de 3 personas para Godot Wild Jam #48 bajo la temática 'Moon'. El jugador controla a un astronauta en una misión lunar cuyo objetivo de regresar a la Tierra se ve interrumpido al enfrentar criaturas dentro de instalaciones abandonadas en la base lunar."
+  en: "Short 2D action-exploration game developed by a 3-person team for Godot Wild Jam #48 under the theme 'Moon'. Players take the role of an astronaut on a lunar mission whose return to Earth is derailed by monsters lurking inside abandoned moon-base installations."
+problem:
+  es: "Diseñar, programar y publicar un prototipo jugable de roguelite shooter con batalla contra jefe dentro del límite de tiempo de una game jam, exportado para ejecutarse en navegador."
+  en: "Designing, programming, and shipping a playable roguelite shooter prototype with a boss encounter within a strict game jam deadline, exported to run directly in the browser."
+role:
+  es: "Desarrollo del juego en equipo de 3 integrantes para Godot Wild Jam #48."
+  en: "Game development within a 3-person team for Godot Wild Jam #48."
+technologies:
+  - "Godot"
+  - "HTML5"
+features:
+  es:
+    - "Jugabilidad 2D roguelite shooter para un jugador con controles independientes de movimiento (WASD) y disparo direccional (teclas de flecha)."
+    - "Ambientación espacial lunar con exploración de instalaciones abandonadas y enfrentamiento contra jefe."
+    - "Exportación web en HTML5 jugable directamente desde el navegador en itch.io."
+  en:
+    - "Single-player 2D roguelite shooter gameplay with decoupled movement (WASD) and directional shooting (Arrow keys)."
+    - "Lunar sci-fi setting featuring abandoned moon-base exploration and a boss battle."
+    - "HTML5 web export playable directly in the browser on itch.io."
+architecture:
+  es: "Proyecto de videojuegos 2D construido sobre la arquitectura de escenas y nodos de Godot y compilado a exportación HTML5 para distribución web en itch.io."
+  en: "2D game project built on Godot's scene-and-node architecture and exported to HTML5 for direct browser distribution on itch.io."
+technicalDecisions:
+  es:
+    - "Uso de Godot para iteración rápida de escenas, colisiones y exportación web durante el plazo acotado de la Godot Wild Jam #48."
+    - "Separación de controles entre desplazamiento (WASD) y disparo (flechas) para permitir combate multidireccional fluido."
+  en:
+    - "Choosing Godot for rapid scene iteration, collision handling, and direct web export within Godot Wild Jam #48's tight timeframe."
+    - "Decoupling movement (WASD) from aiming/shooting (Arrow keys) for responsive multi-directional combat."
+repositoryVisibility: private
+productionUrl: "https://nikkocai.itch.io/stranded-sun"
+demoNote:
+  es: "Jugable directamente en el navegador en itch.io (controles: WASD para moverse y flechas para disparar; versión original de game jam)."
+  en: "Playable directly in the browser on itch.io (controls: WASD to move, Arrow keys to shoot; original game jam build)."
+coverImage:
+  image: "../../assets/projects/stranded-sun/cover.png"
+  alt:
+    es: "Portada de Stranded Sun mostrando la superficie lunar, la base y los desafíos de Godot Wild Jam #48"
+    en: "Stranded Sun cover art showing the lunar surface, moon base, and Godot Wild Jam #48 wildcards"
+screenshots:
+  - image: "../../assets/projects/stranded-sun/cover.png"
+    alt:
+      es: "Arte de portada de Stranded Sun creado para Godot Wild Jam #48"
+      en: "Stranded Sun cover artwork created for Godot Wild Jam #48"
+    caption:
+      es: "Portada oficial del envío a Godot Wild Jam #48 (temática: Moon)."
+      en: "Official cover for the Godot Wild Jam #48 submission (theme: Moon)."

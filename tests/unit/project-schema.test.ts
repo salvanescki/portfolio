@@ -134,29 +134,45 @@ describe('on-disk curated project inventory and editorial guardrails', () => {
     'extraescolar.yaml',
     'football-token-marketplace.yaml',
     'knn-mnist.yaml',
+    'mythos-tcg.yaml',
     'palabras-encadenadas.yaml',
     'similar-game.yaml',
+    'stranded-sun.yaml',
+    'time-climber.yaml',
+    'we-dont-lie-corp.yaml',
   ];
 
-  it('contains strictly the 6 approved kebab-case YAML files and zero excluded projects', () => {
+  it('contains strictly the 10 approved kebab-case YAML files and zero excluded projects', () => {
     const files = readdirSync(projectsDir).sort();
     expect(files).toEqual(expectedFiles);
 
     for (const file of files) {
       const slug = file.replace(/\.yaml$/, '');
       expect(slugSchema.safeParse(slug).success).toBe(true);
-      expect(slug).not.toMatch(/mythos|isaac|wollok/i);
+      expect(slug).not.toMatch(/isaac|wollok/i);
     }
   });
 
-  it('keeps similar-game.yaml free of GitHub URLs, private repo names, and internal paths', () => {
-    const raw = readFileSync(join(projectsDir, 'similar-game.yaml'), 'utf8');
-    expect(raw).not.toMatch(/github\.com/i);
-    expect(raw).not.toMatch(/^\s*githubUrl\s*:/m);
-    expect(raw).not.toMatch(/similar-core-api|similar-web-api/i);
-    expect(raw).not.toMatch(/words\.txt|frequency\.csv|daily_word:|rankings:/i);
+  it('keeps private-repository YAML files free of GitHub URLs and private repo names', () => {
+    const privateFiles = [
+      'similar-game.yaml',
+      'mythos-tcg.yaml',
+      'stranded-sun.yaml',
+      'time-climber.yaml',
+      'we-dont-lie-corp.yaml',
+    ];
 
-    const nonProductionLines = raw
+    for (const file of privateFiles) {
+      const raw = readFileSync(join(projectsDir, file), 'utf8');
+      expect(raw).not.toMatch(/github\.com/i);
+      expect(raw).not.toMatch(/^\s*githubUrl\s*:/m);
+    }
+
+    const similarRaw = readFileSync(join(projectsDir, 'similar-game.yaml'), 'utf8');
+    expect(similarRaw).not.toMatch(/similar-core-api|similar-web-api/i);
+    expect(similarRaw).not.toMatch(/words\.txt|frequency\.csv|daily_word:|rankings:/i);
+
+    const nonProductionLines = similarRaw
       .split('\n')
       .filter((line) => !line.trimStart().startsWith('productionUrl:'))
       .join('\n');

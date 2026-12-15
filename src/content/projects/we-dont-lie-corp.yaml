@@ -1,0 +1,67 @@
+published: true
+featured: false
+order: 10
+name:
+  es: "We Don't Lie Corp."
+  en: "We Don't Lie Corp."
+shortDescription:
+  es: "Juego 2D pixel art de aventura, plataformas y RPG en Godot para Community Game Jam 2019 (#9 en gráficos y #197 general), jugable en navegador."
+  en: "2D pixel-art adventure, platformer, and RPG built in Godot for Community Game Jam 2019 (#9 in Graphics, #197 overall), playable in the browser."
+description:
+  es: "Videojuego 2D desarrollado en equipo de 3 personas para la Community Game Jam 2019 (primera game jam del equipo). El jugador despierta atrapado en las instalaciones de We Don't Lie Corp., donde absolutamente nadie dice la verdad y debe invertir lo que dicen los personajes para encontrar la salida."
+  en: "2D game developed by a 3-person team for Community Game Jam 2019 (the team's first game jam). Players awaken trapped inside We Don't Lie Corp. facilities where nobody tells the truth and must invert what everyone says to find a way out."
+problem:
+  es: "Crear una experiencia narrativa de plataformas y puzles basada en la inversión de pistas falsas dentro de la primera participación del equipo en una game jam internacional."
+  en: "Crafting a narrative platformer-puzzle experience built around inverting deceptive clues during the team's first international game jam."
+role:
+  es: "Desarrollo del juego en equipo de 3 integrantes para Community Game Jam 2019."
+  en: "Game development within a 3-person team for Community Game Jam 2019."
+technologies:
+  - "Godot"
+  - "HTML5"
+features:
+  es:
+    - "Aventura 2D en pixel art que combina desplazamiento de plataformas, diálogos engañosos y resolución de puzles."
+    - "Escenarios temáticos dentro de las instalaciones (como Botanic Lab) con exploración e ítems."
+    - "Posicionado #9 en Gráficos, #72 en Audio y #197 en la clasificación general de la Community Game Jam 2019."
+    - "Versión HTML5 jugable directamente desde el navegador en itch.io."
+  en:
+    - "2D pixel-art adventure combining platforming traversal, deceptive NPC dialogue, and puzzle solving."
+    - "Themed facility areas (including Botanic Lab) with exploration and collectible items."
+    - "Ranked #9 in Graphics, #72 in Audio, and #197 overall in Community Game Jam 2019."
+    - "HTML5 web build playable directly in the browser on itch.io."
+architecture:
+  es: "Juego 2D desarrollado en Godot combinando escenas de plataformas, lógica de diálogos/puzles y banda sonora original, compilado a HTML5 para ejecución en navegador."
+  en: "2D Godot game combining platforming scenes, dialogue/puzzle logic, and original soundtrack, compiled to HTML5 for direct browser playback."
+technicalDecisions:
+  es:
+    - "Diseño centrado en la premisa narrativa de la jam (invertir pistas falsas) para mantener un alcance realizable con identidad propia."
+    - "Implementación y publicación en HTML5 desde Godot para maximizar la accesibilidad durante la votación de la jam."
+  en:
+    - "Centering level design around the jam's core narrative twist (inverting lies) to keep scope achievable while delivering strong identity."
+    - "Publishing an HTML5 Godot export so jam judges and players could play immediately in the browser."
+repositoryVisibility: private
+productionUrl: "https://funkypepe.itch.io/we-dont-lie-corp"
+demoNote:
+  es: "Jugable directamente en el navegador en HTML5 desde itch.io."
+  en: "Playable directly in the browser (HTML5) on itch.io."
+coverImage:
+  image: "../../assets/projects/we-dont-lie-corp/cover.png"
+  alt:
+    es: "Portada pixel art de We Don't Lie Corp. con el título del juego y un personaje en primer plano"
+    en: "Pixel-art cover of We Don't Lie Corp. featuring the game title and character artwork"
+screenshots:
+  - image: "../../assets/projects/we-dont-lie-corp/screen-1.png"
+    alt:
+      es: "Menú principal en pixel art de We Don't Lie Corp. con opciones de jugar, créditos y salir"
+      en: "We Don't Lie Corp. pixel-art main menu with Play, Credits, and Quit options"
+    caption:
+      es: "Menú principal en pixel art de We Don't Lie Corp."
+      en: "Pixel-art main menu of We Don't Lie Corp."
+  - image: "../../assets/projects/we-dont-lie-corp/screen-2.png"
+    alt:
+      es: "Nivel Botanic Lab de We Don't Lie Corp. mostrando plataformas, vegetación en pixel art y personaje jugable"
+      en: "Botanic Lab level in We Don't Lie Corp. showing pixel-art platforms, foliage, and the playable character"
+    caption:
+      es: "Nivel Botanic Lab (#9 en Gráficos en Community Game Jam 2019)."
+      en: "Botanic Lab level (#9 in Graphics in Community Game Jam 2019)."
