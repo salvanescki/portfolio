@@ -585,6 +585,23 @@ Per **Constitution Principle VI (Content Integrity)** and `F003`/`F004`, the tab
 4. **Football Player Token Marketplace Demo Access**: **RESOLVED** — Link to verified production URL (`https://dapps2026-grupo-q.vercel.app/`) and explain visitors may register their own account (no invented credentials or demo account).
 5. **Personal Responsibility Summaries (All 6 Approved Projects)**: **RESOLVED** — Verbatim summaries registered for *Football Player Token Marketplace*, *BlockRent*, *Similar Game*, and *K-NN over MNIST*; verified 100% solo status for *Palabras Encadenadas (Words)*; and confirmed Nerdearla Vibeathon 2025 framing + code-verified stats/metrics dashboard contribution for *Extraescolar*.
 6. **Screenshot Strategy**: **RESOLVED (Policy)** — Prepare real screenshots from verified deployments or local executions for explicit developer review; never fabricate or mock visuals.
+7. **Developer Profile & Contact Inputs (`F001`, `F007`, `F008`)**: **RESOLVED (Approved Verbatim Bilingual Copy)** — Developer supplied CV, explicit corrections, and approved the bilingual copy below:
+   - **Display Name**: `Nicolás Salvanescki`
+   - **Role**: `Desarrollador de Software Full-Stack` (ES) / `Full-Stack Software Developer` (EN)
+   - **Location**: `Buenos Aires, Argentina`
+   - **Verified Links & Contact**: GitHub (`https://github.com/salvanescki`), LinkedIn (`https://www.linkedin.com/in/salvanesckinicolas/`), Emails (`nicolas_salvanescki@hotmail.com`, `salvanescki.unq@gmail.com`).
+   - **Languages**: `Español (Nativo)`, `Inglés (B2)` (ES) / `Spanish (Native)`, `English (B2)` (EN).
+   - **Approved Hero Copy (`F001`)**:
+     - **ES**: `"Desarrollador de software full-stack con perfil generalista y sólida base en matemáticas y ciencias de la computación. Construyo sistemas web, APIs y herramientas de datos priorizando arquitectura limpia, rigor técnico y confiabilidad."`
+     - **EN**: `"Generalist full-stack software developer with strong foundations in mathematics and computer science. I build web applications, APIs, and data-driven systems with a focus on clean architecture, technical rigor, and reliability."`
+   - **Approved About Section Copy (`F007`)**:
+     - **Intro (ES)**: `"Disfruto resolver problemas de punta a punta —desde el diseño de arquitectura backend y modelado de datos hasta interfaces claras y mantenibles— apoyándome en fundamentos matemáticos y algorítmicos, entornos Linux y flujos de desarrollo asistidos por IA."`
+     - **Intro (EN)**: `"I enjoy solving problems end to end—from backend architecture and data modeling to clean, maintainable interfaces—grounded in mathematical and algorithmic fundamentals, Linux environments, and AI-assisted development workflows."`
+     - **Education (ES)**: `"Universidad Nacional de Quilmes (UNQ) — Tecnicatura Universitaria en Programación Informática (carrera de 4 años, a 2 materias de recibirme) y Licenciatura en Informática (en curso)."`
+     - **Education (EN)**: `"Universidad Nacional de Quilmes (UNQ) — University Technical Degree in Computer Programming (4-year degree, 2 subjects remaining to graduate) and B.S. in Computer Science (in progress)."`
+     - **Technical Interests (ES)**: `["Desarrollo Full-Stack y Arquitectura de Software", "Matemáticas Aplicadas y Algoritmos", "Ciencia de Datos, Machine Learning y Deep Learning", "Programación Funcional", "Linux y Flujos de Desarrollo Asistidos por IA"]`
+     - **Technical Interests (EN)**: `["Full-Stack Engineering & Software Architecture", "Applied Mathematics & Algorithms", "Data Science, Machine Learning & Deep Learning", "Functional Programming", "Linux & AI-Assisted Development Workflows"]`
+   - **Explicit Exclusions (`Constitution VI`)**: MUST **NOT** include AWS (explicitly flagged inaccurate by developer; also omit unverified Azure claims), UBA, high school, `github.com/Nikkocai`, or personal phone number.
 
 ### Remaining Open Items Requiring Developer Verification / Follow-Up
 1. **Project Screenshots Preparation & Approval (`PENDING EDITORIAL ASSET`)**:
@@ -597,5 +614,115 @@ Per **Constitution Principle VI (Content Integrity)** and `F003`/`F004`, the tab
    - Because `sd-extraescolar/extraescolar-web-app` is public and will be linked, note that its `.env.example` currently contains `VITE_GOOGLE_CLIENT_SECRET=` (client-exposed Vite env prefix) and its companion `extraescolar-core-api` repo is unavailable. Keep portfolio copy strictly scoped to the public frontend repo and the verified stats/metrics dashboard contribution without referencing unavailable backend internals.
 5. **Palabras Encadenadas Public Repo Metadata (`OPTIONAL POLISH`)**:
    - `index.html` `<title>` and `package.json` `name` remain `"temp-vite"` in the public repository; harmless for portfolio presentation (since no live demo is linked), noted transparently for developer awareness.
-6. **Portfolio-Level Developer Profile & Contact Inputs (`REQUIRED BEFORE FINAL CONTENT AUTHORING`)**:
-   - Separate from project curation, verified developer profile details (display name, concise intro, education/background, technical interests, direct contact email, GitHub/LinkedIn profile URLs) are required by `spec.md` (`F001`, `F007`, `F008`) before publishing final bilingual site content.
+
+
+---
+
+# Part II: Technical Planning Research & Architecture Decisions (Phase 0)
+
+**Prepared**: 2026-12-14  
+**Scope**: Phase 0 technical research for [plan.md](./plan.md), resolving architecture, tooling, routing, content modeling, theming, testing, and CI/CD decisions in compliance with `constitution.md` and `spec.md`. *(Part I above remains the unmodified, authoritative `F004` project curation record.)*
+
+## TD-001: Astro 5 Static Output & Zero-Framework Architecture
+
+- **Decision**: Use **Astro 5.x** configured for pure Static Site Generation (`output: 'static'`, `build.format: 'directory'`, `trailingSlash: 'always'`) with **zero UI component frameworks** (no React, Vue, Svelte, or Preact) and **strict TypeScript** (`astro/tsconfigs/strict`).
+- **Rationale**: Every page in the specification (landing, catalog, individual project pages, 404, `robots.txt`, sitemap) is static content that compiles to semantic HTML and CSS with zero client-side hydration overhead. The only interactive client behavior required is theme switching (`F006`), which is served cleanly by a tiny inline blocking `<head>` script plus a minimal progressive-enhancement toggle script (`< 1 KB`). Avoiding framework runtimes directly satisfies Constitution Principles II & V, `FR-032`, and `SC-009`.
+- **Alternatives Considered**:
+  - *Astro + React/Preact islands*: Rejected — adds unnecessary JS bundle overhead and dependency churn for a single theme toggle button; explicitly disallowed by the approved stack and Architectural Requirement #8.
+  - *SSR / Hybrid output with `@astrojs/vercel`*: Rejected — unnecessary without dynamic APIs, databases, or user sessions; violates Constitution Principle II (Static-First) and Out of Scope constraints.
+
+## TD-002: Tailwind CSS v4 via Official `@tailwindcss/vite` Plugin
+
+- **Decision**: Use **Tailwind CSS v4** integrated via the official `@tailwindcss/vite` plugin inside `astro.config.mjs` (`vite.plugins`), paired with a semantic CSS custom properties layer in `src/styles/` (`tokens.css` + `global.css`) mapped into Tailwind via `@theme`.
+- **Rationale**: Astro 5.2+ and Tailwind CSS v4 deprecate the legacy `@astrojs/tailwind` integration in favor of `@tailwindcss/vite`, delivering faster CSS builds, zero `tailwind.config.js` boilerplate, native CSS cascade layers, and direct interoperability with CSS custom properties for Light/Dark themes. Keeping visual tokens as semantic CSS variables cleanly defers final color palette, typography, and spacing decisions to the dedicated design implementation feature without refactoring component markup later.
+- **Alternatives Considered**:
+  - *Legacy `@astrojs/tailwind` + Tailwind CSS v3*: Rejected — deprecated integration path for modern Astro 5+ projects and requires extra CommonJS/JS config files.
+  - *Plain custom CSS without Tailwind*: Rejected — violates the approved technology stack and Constitution Principle II.
+
+## TD-003: Content Modeling via Astro 5 Content Layer (`src/content.config.ts`)
+
+- **Decision**: Store curated project entries as **single bilingual YAML files** (`src/content/projects/<slug>.yaml`) loaded via Astro 5's native `glob()` loader in `src/content.config.ts`, validated at build time with Astro's bundled Zod (`astro/zod`) and `schema: ({ image }) => ...` context. Store the singleton developer profile in a strongly typed module (`src/data/profile.ts`) or single-entry data file validated with Zod.
+- **Rationale**:
+  1. **Single source of truth & compile-time bilingual parity**: Placing `es` and `en` fields in one YAML record per project makes it structurally impossible to ship a project in one language without the other, prevents metadata drift (`technologies`, `featured`, `githubUrl`, `productionUrl`, `screenshots`), and guarantees one deterministic `slug` across `/es/projects/[slug]/` and `/en/projects/[slug]/`.
+  2. **Strict editorial integrity (`Constitution VI`, `FR-017`)**: Cross-field `.superRefine()` rules guarantee that public projects MUST supply a valid `https://github.com/...` URL, private-repository projects (`repositoryVisibility: 'private'`, e.g., *Similar Game*) MUST omit `githubUrl` (making accidental leakage of private URLs a build failure), and `demoNote` can only exist when a verified `productionUrl` is present.
+  3. **Native asset optimization (`FR-032`)**: Astro's `image()` schema helper validates relative paths to local project images (`src/assets/projects/<slug>/...`) at build time and produces typed `ImageMetadata` objects for `<Image />` / `<Picture />` optimization (WebP/AVIF, explicit dimensions preventing CLS).
+  4. **Human-readable authoring**: YAML supports clean multi-line prose and arrays without JSON escaping noise, and Astro 5's `glob()` loader parses `.yaml` natively with zero extra dependencies.
+- **Alternatives Considered**:
+  - *Separate `src/content/projects/es/<slug>.md` and `en/<slug>.md` Markdown files*: Rejected — risks silent drift between locales for shared technical fields (`technologies`, `featured`, URLs, screenshots), complicates cross-locale parity validation, and mixes structured sections (`problem`, `features`, `architecture`, `technicalDecisions`) into unstructured Markdown bodies.
+  - *TypeScript array in `src/data/projects.ts`*: Rejected — violates Architectural Requirement #2 ("Use Astro Content Collections for structured project content") and loses native Content Layer `image()` validation and Astro Content Collection APIs.
+
+## TD-004: Routing, Dynamic `[lang]` Pages, Trailing Slashes & Vercel Static Delivery
+
+- **Decision**:
+  - Configure Astro's built-in `i18n` (`defaultLocale: 'es'`, `locales: ['es', 'en']`, `routing: { prefixDefaultLocale: true, redirectToDefaultLocale: true }`) alongside `trailingSlash: 'always'` and `build: { format: 'directory' }`.
+  - Author **shared, non-duplicated dynamic route templates** under `src/pages/[lang]/`:
+    - `src/pages/[lang]/index.astro` → `/es/`, `/en/` (Landing page with Hero/Intro, Featured Projects showcase, concise `#about` section, `#contact` section)
+    - `src/pages/[lang]/projects/index.astro` → `/es/projects/`, `/en/projects/` (Full curated Project Catalog)
+    - `src/pages/[lang]/projects/[slug].astro` → `/es/projects/[slug]/`, `/en/projects/[slug]/` (Individual Project Detail page)
+    - `src/pages/404.astro` → `/404.html` (Clean bilingual/locale-aware custom 404 page)
+    - `src/pages/robots.txt.ts` → `/robots.txt` (Static endpoint referencing `new URL('sitemap-index.xml', Astro.site)`)
+  - Read active locale explicitly from `Astro.params.lang` (typed and narrowed to `Locale`) rather than relying solely on `Astro.currentLocale` during static pre-rendering, avoiding known SSG edge cases on index routes.
+  - Deploy as a **pure static site** on Vercel (no `@astrojs/vercel` adapter needed) with a minimal `vercel.json` setting `"trailingSlash": true` and a temporary edge redirect `{ "source": "/", "destination": "/es/", "permanent": false }`.
+- **Rationale**:
+  - Dynamic `[lang]` routes strictly satisfy Constitution Principle IV ("Components and page layouts MUST NOT be duplicated per language") while generating the exact six static URLs requested (`/es/`, `/en/`, `/es/projects/`, `/en/projects/`, `/es/projects/[slug]/`, `/en/projects/[slug]/`).
+  - Matching `trailingSlash: 'always'` (Astro) with `"trailingSlash": true` (Vercel) eliminates duplicate URL variants and canonical/sitemap mismatches.
+  - Having both Astro's static `dist/index.html` redirect (for local `astro preview` / Playwright tests) and Vercel's edge `307` redirect (for production speed) ensures `/` → `/es/` works identically locally and in production, while keeping it non-permanent (`307`) in case the default locale changes before launch.
+  - Keeping About (`#about`) and Contact (`#contact`) as anchor sections on `/es/` and `/en/` adheres strictly to the approved route list and `spec.md` hierarchy (`US6 AC3`: About remains concise and visually subordinate to projects) without inventing out-of-scope routes.
+- **Alternatives Considered**:
+  - *Duplicated `src/pages/es/` and `src/pages/en/` route trees*: Rejected — violates Constitution Principle IV (DRY layouts/pages across locales).
+  - *Installing `@astrojs/vercel` adapter for static site*: Rejected — unnecessary dependency for pure static `dist/` output; `vercel.json` cleanly provides edge redirect and trailing-slash alignment without adding adapter code.
+  - *Dedicated `/es/about/` and `/es/contact/` pages*: Rejected — not included in the approved route set (Architectural Requirement #5) and risks elevating biography above projects (`FR-003`).
+
+## TD-005: Centralized i18n Dictionaries & Route-Preserving Language Switcher
+
+- **Decision**: Maintain centralized, strongly typed translation dictionaries in `src/i18n/es.ts` and `src/i18n/en.ts` conforming to a shared `UiDictionary` TypeScript interface (`src/i18n/types.ts`), accessed via pure helper utilities in `src/i18n/utils.ts` (`t(locale, key)`, `getLocalizedPath(...)`, `getAlternateUrl(...)`).
+- **Rationale**: TypeScript strict mode verifies at compile time that every UI key exists in both Spanish and English with identical shape and non-empty strings. On individual project pages, because every published project entry contains both `es` and `en` content under one stable `slug`, switching languages resolves deterministically to `/<targetLang>/projects/<slug>/`. As defense-in-depth (`FR-020`, Edge Cases), `getAlternateUrl()` accepts an optional `targetExists` flag / lookup helper so if a target-language project page were ever absent, it falls back gracefully to `/<targetLang>/projects/` (or `/<targetLang>/` for non-project routes) instead of emitting a broken link.
+- **Alternatives Considered**:
+  - *Third-party i18n library (`i18next`, `paraglide-js`, `astro-i18next`)*: Rejected — unnecessary dependency for a 2-locale static portfolio with a small, bounded UI string catalog; violates Dependency Policy and Constitution Principle II.
+
+## TD-006: Zero-FOUC Theme System (CSS Variables + Minimal JS + No-JS Fallback)
+
+- **Decision**: Implement Light and Dark themes using semantic CSS custom properties bound to `:root` (default light tokens), `@media (prefers-color-scheme: dark)` (OS-preference no-JS fallback when no explicit `data-theme` attribute is set), and explicit `[data-theme="light"]` / `[data-theme="dark"]` attribute overrides on `<html>`.
+  - **Pre-paint initialization**: A tiny inline `<script is:inline>` placed at the top of `<head>` (before stylesheets paint) reads `localStorage.getItem('theme')` inside a `try { ... } catch {}` block (handling restricted browser storage safely), falls back to `window.matchMedia('(prefers-color-scheme: dark)').matches`, sets `document.documentElement.dataset.theme`, and updates `color-scheme`.
+  - **Interactive toggle & OS live sync**: A minimal client script binds the accessible `<button>` theme switcher (`aria-pressed` / localized `aria-label`), persists explicit overrides safely to `localStorage`, and registers a `matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ...)` listener that dynamically updates the active theme ONLY when no explicit user override is saved (`US5 AC4`).
+- **Rationale**: Prevents any flash of incorrect theme (FOUC) on cold load, reload, and language switch (`SC-005`), degrades gracefully when storage is blocked or JavaScript is disabled (`Edge Cases`), respects `prefers-reduced-motion` during transitions, and uses zero third-party dependencies. Exact color hex/OKLCH values remain explicitly unassigned until the design implementation feature.
+- **Alternatives Considered**:
+  - *Tailwind `dark:` class only without semantic CSS variables*: Rejected — scatters dual color utility classes across every component and makes swapping final design palette tokens during the design phase noisier.
+  - *Client-side theme library (`next-themes`, etc.)*: Rejected — framework-coupled and completely unnecessary for ~30 lines of vanilla JS.
+
+## TD-007: SEO, Sitemap, `robots.txt`, and `hreflang`
+
+- **Decision**:
+  - Use Astro's official `@astrojs/sitemap` integration configured with `i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } }` and a `filter` excluding `/404` and root redirect pages so `/sitemap-index.xml` lists exclusively published localized pages (`/es/`, `/en/`, `/es/projects/`, `/en/projects/`, `/es/projects/[slug]/`, `/en/projects/[slug]/`).
+  - Generate `/robots.txt` via a static Astro endpoint (`src/pages/robots.txt.ts`) referencing `${site}sitemap-index.xml` dynamically from `astro.config.mjs` `site`.
+  - Render unique localized `<title>`, `<meta name="description">`, Open Graph (`og:type`, `og:title`, `og:description`, `og:url`, `og:locale`, `og:locale:alternate`, `og:image` when available), self-referencing `<link rel="canonical">`, and bidirectional `<link rel="alternate" hreflang="es" | "en" | "x-default">` (with `x-default` pointing to the `/es/` equivalent) inside a shared `SeoHead.astro` component.
+- **Rationale**: Automates sitemap accuracy so approved/published projects are included automatically and unpublished/rejected projects can never appear in the sitemap (`FR-031`, `SC-008`), while centralizing SEO tags in one audited component.
+- **Alternatives Considered**:
+  - *Hand-maintained static `public/sitemap.xml`*: Rejected — error-prone whenever projects are added or removed.
+  - *`astro-seo` third-party component*: Rejected — trivial to implement natively in ~40 lines of typed Astro markup with zero external dependency.
+
+## TD-008: Verification, Automated Testing, Accessibility & CI/CD Tooling
+
+- **Decision**:
+  - **Static Validation**: `astro check` (powered by `@astrojs/check` + `typescript`) + `tsc --noEmit` + `astro build`.
+  - **Unit, Schema, i18n & Component Rendering Tests**: **Vitest** (native Vite/Astro alignment, supports Astro's Container API for rendering `.astro` components in isolation, plus unit testing Zod project schemas, editorial invariants, i18n key parity, and route/SEO helpers).
+  - **E2E, Responsive, Theme, SEO & Accessibility Tests**: **Playwright** (`@playwright/test`) + **`@axe-core/playwright`** running against the real static production build served via `astro preview`. Covers:
+    - Root `/` redirect to `/es/`, all localized routes, language switching on landing/catalog/detail pages, and 404 handling.
+    - Theme OS-preference initial load (zero FOUC), persistence across navigation & language switches, blocked-storage resilience, and no-JS readability.
+    - Automated WCAG 2.1 AA audits via `axe-core` across all routes in both Light and Dark themes.
+    - Responsive viewport checks (`375px` mobile, `768px` tablet, `1280px` desktop) asserting zero horizontal overflow (`scrollWidth <= clientWidth`) and visible/operable interactive controls.
+    - Keyboard navigation focus order and visible focus indicators, plus `prefers-reduced-motion: reduce` compliance.
+    - Rendered SEO metadata, canonical URLs, bidirectional `hreflang`, `robots.txt`, and generated sitemap completeness/exclusions.
+  - **CI/CD**: **GitHub Actions** (`ci.yml`) triggered on `pull_request` and `push` to `main`, executing dependency install (`npm ci`), `astro check`, `tsc --noEmit`, Vitest unit/schema tests, `astro build`, and Playwright + axe-core verification against `astro preview`. **Deployments** are handled via **Vercel's native Git integration** (automatic PR preview URLs + automatic production deployment from `main`, with GitHub branch protection requiring the CI workflow to pass before merging).
+- **Rationale**: Directly validates every measurable success criterion (`SC-001` through `SC-010`) and Constitution Principle VIII without redundant deployment scripts or leaked Vercel tokens in GitHub Secrets.
+- **Alternatives Considered**:
+  - *Deploying via `amondnet/vercel-action` or Vercel CLI in GitHub Actions*: Rejected — adds token management overhead and duplicates what Vercel's native Git integration provides out of the box (preview comments, atomic rollbacks, instant previews). Only warranted if custom post-deploy hooks were needed, which are out of scope.
+  - *Jest instead of Vitest*: Rejected — requires extra ESM/TypeScript/Vite transform configuration that Vitest provides natively in an Astro project.
+  - *Manual-only accessibility/responsive checks*: Rejected — automated Playwright + axe-core prevents regressions on every PR while complementing final manual visual/keyboard review during the design phase.
+
+## TD-009: Package Manager & Node.js Runtime Baseline
+
+- **Decision**: Standardize on **Node.js 22 LTS** (matching current Astro 5 LTS requirements and GitHub Actions / Vercel defaults) and **npm** (with committed `package-lock.json` and `npm ci` in CI) as the default baseline unless the developer specifies `pnpm` before implementation begins.
+- **Rationale**: `npm` ships bundled with Node.js, requires zero Corepack/extra setup on contributor machines, GitHub Actions, or Vercel, and keeps configuration minimal.
+- **Alternatives Considered**:
+  - *`pnpm`*: Fast and disk-efficient, viable alternative if preferred by the developer (tracked under Unresolved Decisions in `plan.md`).
