@@ -17,6 +17,7 @@ export const es = {
   },
   hero: {
     contactMe: 'Contactame',
+    viewCv: 'Ver CV',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
   },

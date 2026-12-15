@@ -14,6 +14,7 @@ export interface UiDictionary {
   };
   hero: {
     contactMe: string;
+    viewCv: string;
     githubLabel: string;
     linkedinLabel: string;
   };
