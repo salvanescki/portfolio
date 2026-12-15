@@ -1,0 +1,86 @@
+---
+import type { Locale } from '../i18n/config';
+import {
+  getAlternateUrl,
+  getDictionary,
+  getLocalizedPath,
+  getOtherLocale,
+} from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  alternatePath?: string;
+}
+
+const { locale, currentPath, alternatePath } = Astro.props;
+const dict = getDictionary(locale);
+const otherLocale = getOtherLocale(locale);
+const targetUrl = alternatePath ?? getAlternateUrl(currentPath, otherLocale);
+
+const homeHref = getLocalizedPath(locale);
+const projectsHref = getLocalizedPath(locale, 'projects');
+const aboutHref = getLocalizedPath(locale, '#about');
+const contactHref = getLocalizedPath(locale, '#contact');
+
+const isProjectsActive = currentPath.includes(`/${locale}/projects/`);
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-xs">
+  <div
+    class="container-main flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5"
+  >
+    <a
+      href={homeHref}
+      class="text-base font-semibold tracking-tight text-text no-underline hover:text-accent"
+    >
+      {dict.site.name}
+    </a>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+      <nav aria-label={dict.nav.ariaLabel}>
+        <ul class="m-0 flex list-none flex-wrap items-center gap-x-4 gap-y-1 p-0 text-sm">
+          <li>
+            <a
+              href={projectsHref}
+              aria-current={isProjectsActive ? 'page' : undefined}
+              class:list={[
+                'no-underline transition-colors hover:text-accent',
+                isProjectsActive ? 'font-semibold text-accent' : 'text-muted',
+              ]}
+            >
+              {dict.nav.projects}
+            </a>
+          </li>
+          <li>
+            <a
+              href={aboutHref}
+              class="text-muted no-underline transition-colors hover:text-accent"
+            >
+              {dict.nav.about}
+            </a>
+          </li>
+          <li>
+            <a
+              href={contactHref}
+              class="text-muted no-underline transition-colors hover:text-accent"
+            >
+              {dict.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher
+          locale={locale}
+          targetUrl={targetUrl}
+          targetLocale={otherLocale}
+        />
+        <ThemeToggle locale={locale} />
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+published: true
+featured: false
+order: 5
+name:
+  es: "Palabras Encadenadas"
+  en: "Palabras Encadenadas (Words)"
+shortDescription:
+  es: "Juego web individual de palabras encadenadas en español con React 19, TypeScript y CSS puro sin dependencias de UI, temporizador por turno y manejo seguro de estado asíncrono."
+  en: "Solo Spanish word-chaining web game built with React 19, TypeScript, and pure custom CSS (zero UI libraries), featuring timed turns and race-condition-safe async state."
+description:
+  es: "Proyecto final integrador de Construcción de Interfaces de Usuario (UNQ), desarrollado 100 % de manera individual. Implementa un juego contrarreloj de palabras encadenadas en español donde cada palabra debe comenzar con la última letra de la anterior, integrando validación local y remota, indicador circular de tiempo y tabla histórica de puntajes."
+  en: "Final integrator project for UNQ User Interface Construction, built 100% solo. Implements a timed Spanish word-chaining web game where each submitted word must start with the final letter of the previous word, combining local and remote validation, a circular turn timer, and a persistent top-10 leaderboard."
+problem:
+  es: "Construir una interfaz lúdica ágil, accesible y responsiva con turnos estrictos de 15 segundos y validación asíncrona de palabras sin depender de librerías de componentes ni introducir condiciones de carrera."
+  en: "Building a fast, accessible, responsive word game with strict 15-second turns and asynchronous word validation without relying on UI component libraries or introducing async race conditions."
+role:
+  es: "Desarrollo integral individual (proyecto 100 % individual)."
+  en: "Full solo implementation (100% solo project)."
+technologies:
+  - "React 19"
+  - "TypeScript"
+  - "Vite 8"
+  - "CSS"
+  - "ESLint"
+  - "oxlint"
+features:
+  es:
+    - "Ciclo completo de juego: pantalla de inicio con validación de nombre de usuario y reglas, tablero con cadena de palabras, anillo de cuenta regresiva de 15 segundos con alerta visual en los últimos 3 segundos y pantalla de resumen."
+    - "Validación en dos etapas: reglas locales (caracteres válidos, duplicados y encadenamiento última letra -> primera letra) seguidas de consulta asíncrona a servicio remoto de diccionario."
+    - "Hook useGame con bloqueos síncronos basados en useRef para prevenir envíos duplicados, cierres obsoletos y desfasajes del temporizador durante validaciones de red."
+    - "Ranking persistente de los 10 mejores puntajes en localStorage con resaltado de la partida recién finalizada mediante sessionId."
+  en:
+    - "Complete game loop: start screen with username validation and rules, interactive chained-word board, 15-second circular countdown ring with a visual warning at 3 seconds or less, and a game-over summary."
+    - "Two-stage word validation: local checks (character rules, duplicates, and last-letter-to-first-letter chaining) followed by asynchronous remote dictionary validation."
+    - "Custom useGame hook using synchronous useRef locks to prevent duplicate submissions, stale closures, and timer drift while awaiting network validation."
+    - "Persistent top-10 leaderboard stored in localStorage with active-session highlighting for the just-completed run."
+architecture:
+  es: "Aplicación frontend liviana en React 19 + TypeScript organizada en componentes modulares, hook personalizado de estado de juego y servicios dedicados para validación de palabras y persistencia local. Nota sobre la demo: el despliegue previo no se enlaza porque el servicio externo de diccionario al que consultaba actualmente responde HTTP 402 (DEPLOYMENT_DISABLED)."
+  en: "Lightweight React 19 + TypeScript frontend structured around modular components, a dedicated game-state hook, and focused services for word validation and local leaderboard persistence. Demo note: no live demo is linked because the external dictionary validation API it relied on currently returns HTTP 402 (DEPLOYMENT_DISABLED)."
+technicalDecisions:
+  es:
+    - "Minimalismo sin dependencias de UI (únicamente react y react-dom en producción) priorizando CSS escrito a mano, diseño responsivo y foco visible por teclado (:focus-visible)."
+    - "Sincronización de envíos asíncronos mediante referencias mutables síncronas (isSubmittingRef y statusRef) para evitar condiciones de carrera en turnos cortos."
+    - "Separación clara entre validación local instantánea y llamada remota para reducir solicitudes innecesarias y dar retroalimentación inmediata."
+  en:
+    - "Zero-UI-library footprint (only react and react-dom in runtime dependencies) favoring hand-crafted CSS, responsive layout, and keyboard :focus-visible styling."
+    - "Synchronous useRef guards (isSubmittingRef and statusRef) protecting short timed turns from duplicate submissions and async race conditions."
+    - "Clear split between immediate local rule validation and remote dictionary lookup to provide instant feedback and avoid redundant requests."
+repositoryVisibility: public
+githubUrl: "https://github.com/salvanescki/unq-ui-nicolas-salvanescki-trabajo-final"
+coverImage:
+  image: "../../assets/projects/palabras-encadenadas/start-screen.png"
+  alt:
+    es: "Pantalla de inicio de Palabras Encadenadas mostrando las reglas del juego, el campo de nombre de jugador y los botones de inicio y leaderboard"
+    en: "Palabras Encadenadas start screen showing game rules, player name input, and buttons to start a match or view the leaderboard"
+screenshots:
+  - image: "../../assets/projects/palabras-encadenadas/start-screen.png"
+    alt:
+      es: "Pantalla principal de Palabras Encadenadas con las reglas de encadenamiento, turnos de 15 segundos y acceso al ranking"
+      en: "Palabras Encadenadas main screen presenting chaining rules, 15-second turn limits, and leaderboard access"
+    caption:
+      es: "Pantalla de inicio construida con React 19, TypeScript y CSS puro sin librerías de UI."
+      en: "Start screen built with React 19, TypeScript, and pure custom CSS with zero UI libraries."

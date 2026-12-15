@@ -1,0 +1,55 @@
+published: true
+featured: true
+order: 4
+name:
+  es: "K-NN sobre MNIST"
+  en: "K-NN over MNIST"
+shortDescription:
+  es: "Clasificación paralela de dígitos manuscritos del dataset MNIST en Java 21 implementando primitivas de concurrencia desde cero (buffer acotado, thread pool, barreras y poison pill)."
+  en: "Parallel handwritten digit classification over the MNIST dataset in Java 21 implementing custom concurrency primitives from scratch (bounded buffer, thread pool, barriers, and poison pill)."
+description:
+  es: "Aplicación de línea de comandos en Java 21 desarrollada para Programación Concurrente (UNQ) que implementa el algoritmo K-Nearest Neighbors (K-NN) de forma concurrente sobre el dataset MNIST tanto para evaluación por lotes en CSV como para clasificación individual de imágenes PNG en escala de grises, sin utilizar librerías de alto nivel de java.util.concurrent."
+  en: "Java 21 CLI application built for Concurrent Programming (UNQ) implementing parallel K-Nearest Neighbors (K-NN) classification over the MNIST dataset for both batch CSV evaluation and single grayscale PNG image inference, built without high-level java.util.concurrent utilities."
+problem:
+  es: "Acelerar la clasificación K-NN de dígitos manuscritos sobre el conjunto de entrenamiento MNIST paralelizando el cálculo de distancias entre múltiples hilos mediante sincronización explícita con monitores."
+  en: "Accelerating K-NN handwritten digit classification across the MNIST training set by parallelizing distance evaluation across CPU threads using explicit monitor-based synchronization."
+role:
+  es: "Concurrencia, estructuras de datos y algoritmo K-NN."
+  en: "Concurrency, data structures, and K-NN algorithm."
+technologies:
+  - "Java 21"
+  - "Gradle"
+  - "Java Monitors (synchronized / wait / notifyAll)"
+  - "ImageIO / BufferedImage"
+features:
+  es:
+    - "Modo dual de ejecución seleccionado mediante ProgramaFactory: evaluación por lotes sobre mnist_test.csv o clasificación individual de una imagen PNG en escala de grises."
+    - "Buffer circular acotado sincronizado con monitores intrínsecos de Java (synchronized, wait() y notifyAll()) con protección contra despertares espurios."
+    - "ThreadPool propio con hilos Worker, barrera de finalización WorkerCounter y apagado ordenado mediante el patrón Poison Pill."
+    - "Algoritmo K-NN paralelo que particiona el conjunto de datos en tareas MNISTask, mantiene heaps locales PriorityQueue de tamaño k y fusiona resultados en ResultadoGlobal con desempate determinístico."
+  en:
+    - "Dual CLI execution mode selected via ProgramaFactory: batch accuracy evaluation against mnist_test.csv or single grayscale PNG image digit classification."
+    - "Bounded circular Buffer synchronized via intrinsic Java monitor locks (synchronized, wait(), notifyAll()) with spurious-wakeup guards."
+    - "Custom ThreadPool spawning Worker threads, WorkerCounter monitor barrier synchronization, and graceful shutdown via the Poison Pill pattern."
+    - "Parallel K-NN algorithm partitioning the dataset across MNISTask workers, maintaining local top-k PriorityQueue heaps, and merging results into thread-safe ResultadoGlobal with deterministic tie-breaking."
+architecture:
+  es: "Arquitectura productor-consumidor en Java 21 puro sin librerías externas en tiempo de ejecución. El hilo principal encola tareas de evaluación K-NN en un buffer acotado compartido mientras un pool propio de hilos trabajadores calcula distancias y actualiza un acumulador global sincronizado, finalizando de manera coordinada al consumir las tareas Poison Pill."
+  en: "Pure Java 21 producer-consumer architecture with zero external runtime dependencies. The main thread enqueues K-NN evaluation tasks into a shared bounded buffer while a custom worker thread pool computes distances and merges top-k candidates into a synchronized global accumulator, shutting down cleanly upon receiving Poison Pill tasks."
+technicalDecisions:
+  es:
+    - "Implementación manual de primitivas de sincronización (Buffer, ThreadPool, WorkerCounter y PoisonPill) en lugar de java.util.concurrent para controlar explícitamente exclusión mutua, condiciones de espera y terminación."
+    - "Uso de distancia euclidiana al cuadrado para comparar vecinos más cercanos, evitando raíces cuadradas innecesarias al preservar el orden relativo."
+    - "Desempate determinístico combinando frecuencia de clase, distancia acumulada y etiqueta de dígito."
+    - "Separación mediante ProgramaFactory entre el flujo de evaluación por lotes y la inferencia sobre imágenes individuales."
+  en:
+    - "Hand-crafted synchronization primitives (Buffer, ThreadPool, WorkerCounter, PoisonPill) instead of java.util.concurrent to explicitly control mutual exclusion, wait conditions, and graceful shutdown."
+    - "Squared Euclidean distance computation avoiding unnecessary square roots while preserving exact neighbor ordering."
+    - "Deterministic tie-breaking combining class frequency, distance, and digit label."
+    - "Factory-based separation (ProgramaFactory) between CSV batch evaluation and single PNG image classification."
+repositoryVisibility: public
+githubUrl: "https://github.com/salvanescki/tpProgConcurrente"
+coverImage:
+  image: "../../assets/projects/knn-mnist/mnist-dataset.png"
+  alt:
+    es: "Muestra en alta definición de dígitos manuscritos reales del dataset MNIST (del 0 al 9) utilizados para clasificación K-NN"
+    en: "High-definition grid of genuine handwritten digits (0 through 9) from the MNIST dataset used for K-NN classification"

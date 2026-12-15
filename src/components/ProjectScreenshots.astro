@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Locale } from '../i18n/config';
+import { getDictionary } from '../i18n/utils';
+import type { LocalizedString } from '../utils/schemas';
+
+export interface ProjectScreenshotItem {
+  image: ImageMetadata;
+  alt: LocalizedString;
+  caption?: LocalizedString;
+}
+
+interface Props {
+  screenshots?: ProjectScreenshotItem[];
+  locale: Locale;
+}
+
+const { screenshots, locale } = Astro.props;
+const dict = getDictionary(locale);
+const hasScreenshots = Array.isArray(screenshots) && screenshots.length > 0;
+---
+
+{hasScreenshots && screenshots && (
+  <section aria-labelledby="screenshots-heading" class="space-y-4">
+    <h2 id="screenshots-heading" class="text-xl font-semibold text-text">
+      {dict.projects.screenshotsTitle}
+    </h2>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {screenshots.map((item) => (
+        <figure class="card-surface m-0 overflow-hidden">
+          <Image
+            src={item.image}
+            alt={item.alt[locale]}
+            width={item.image.width}
+            height={item.image.height}
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full object-cover"
+          />
+          {item.caption && (
+            <figcaption class="border-t border-border px-4 py-2.5 text-xs text-muted">
+              {item.caption[locale]}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

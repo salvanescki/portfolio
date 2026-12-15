@@ -1,0 +1,75 @@
+published: true
+featured: true
+order: 3
+name:
+  es: "Similar Game"
+  en: "Similar Game"
+shortDescription:
+  es: "Juego diario de adivinanza semántica en español impulsado por embeddings NLP precomputados en paralelo y servidos desde Redis con arquitectura desacoplada."
+  en: "Daily Spanish semantic word-guessing game powered by parallel precomputed NLP word embeddings served through Redis in a decoupled multi-service architecture."
+description:
+  es: "Juego web diario en español inspirado en dinámicas de proximidad semántica: las personas ingresan palabras y reciben su posición relativa respecto a la palabra secreta del día según similitud coseno de embeddings, separando por completo el cómputo NLP batch de la lectura de baja latencia."
+  en: "Daily Spanish semantic word-guessing game where players submit words and receive a semantic proximity rank against the secret word of the day based on embedding cosine similarity, fully decoupling offline NLP computation from low-latency online reads."
+problem:
+  es: "Ofrecer retroalimentación inmediata de proximidad semántica en un juego web diario sin ejecutar inferencia pesada de modelos Transformer durante cada solicitud de usuario."
+  en: "Delivering instant semantic proximity feedback in a daily web word game without running heavy transformer model inference during live user requests."
+role:
+  es: "Pipeline NLP, procesamiento paralelo, Redis y optimización."
+  en: "NLP pipeline, parallel processing, Redis, and optimization."
+technologies:
+  - "Python 3.11"
+  - "SentenceTransformers"
+  - "NumPy"
+  - "FastAPI"
+  - "Uvicorn"
+  - "Pydantic"
+  - "Redis 7"
+  - "Docker"
+  - "Pytest"
+  - "React 19"
+  - "TypeScript"
+  - "Vite 6"
+  - "Tailwind CSS 4"
+features:
+  es:
+    - "Selección automática de la palabra secreta diaria en español con ventana configurable de no repetición de 60 días almacenada en Redis."
+    - "Precomputación batch del ranking semántico completo del vocabulario mediante embeddings de SentenceTransformers y similitud coseno normalizada en NumPy."
+    - "Ejecución periódica idempotente con gestión de TTL en Redis y reintentos ante fallos transitorios de red."
+    - "API de lectura en FastAPI sin carga de modelos ML en tiempo de consulta y aplicación web interactiva con barras de proximidad y estado de victoria."
+  en:
+    - "Automated daily Spanish secret word selection with a configurable 60-day non-repetition window enforced in Redis."
+    - "Offline batch precomputation of the full vocabulary semantic ranking using SentenceTransformers embeddings and normalized NumPy cosine similarity."
+    - "Idempotent periodic execution with Redis TTL lifecycle management and retry handling for transient network failures."
+    - "Stateless FastAPI read API with zero runtime ML inference overhead and an interactive web client displaying ranked guesses and win feedback."
+architecture:
+  es: "Arquitectura distribuida en tres servicios bajo un enfoque CQRS: un worker de cómputo offline en Python con arquitectura limpia precalcula diariamente los rankings semánticos y los almacena en Redis; una API pasiva en FastAPI resuelve consultas de ranking con mínima latencia; y un frontend web interactivo consume la API con reintentos resilientes. Mi contribución se concentró específicamente en el pipeline NLP batch, el procesamiento paralelo, la integración con Redis y su optimización, mientras que la API web y el frontend fueron desarrollados por otros integrantes del equipo."
+  en: "Three-service distributed architecture following a CQRS-style split: an offline Python Clean Architecture worker precomputes daily semantic rankings and writes them into Redis; a passive FastAPI read service serves ranking lookups with minimal latency; and an interactive web frontend consumes the API with resilient retries. My contribution focused specifically on the offline NLP batch pipeline, parallel processing, Redis integration, and performance optimization, while the web API and frontend were built by other team members."
+technicalDecisions:
+  es:
+    - "Desacoplamiento entre cómputo ML offline y lectura online mediante Redis, eliminando la latencia y el consumo de memoria de inferencia de los servidores HTTP."
+    - "Procesamiento paralelo multi-proceso en CPU fijando OMP_NUM_THREADS=1 y MKL_NUM_THREADS=1 para evitar sobresuscripción de hilos BLAS, con respaldo automático a ejecución mono-proceso."
+    - "Cálculo de similitud coseno de alta precisión con NumPy y respaldo seguro según soporte de plataforma."
+    - "Separación por capas de dominio, casos de uso e infraestructura respaldada por pruebas unitarias y pruebas de integración en Docker."
+  en:
+    - "Decoupling offline ML computation from online HTTP reads via Redis, eliminating transformer inference latency and memory overhead from user-facing servers."
+    - "Multi-process CPU embedding pool explicitly pinning OMP_NUM_THREADS=1 and MKL_NUM_THREADS=1 to prevent BLAS thread oversubscription, with automatic fallback to single-process execution."
+    - "High-precision NumPy cosine similarity computation with safe precision fallback across platforms."
+    - "Clean Architecture separation across domain, application use cases, and infrastructure backed by unit and Docker integration tests."
+repositoryVisibility: private
+productionUrl: "https://similar-web-app-production.up.railway.app/"
+demoNote:
+  es: "La demo se encuentra desplegada en Railway y puede tardar unos segundos en responder en la primera solicitud tras inactividad."
+  en: "The live demo is hosted on Railway and may take a few seconds to wake up on the first request after inactivity."
+coverImage:
+  image: "../../assets/projects/similar-game/gameplay.png"
+  alt:
+    es: "Interfaz de partida activa en Similar Game mostrando el ranking ordenado por proximidad semántica y el panel de chat con intentos"
+    en: "Active Similar Game session showing the semantic proximity ranking list and chat-style guess panel"
+screenshots:
+  - image: "../../assets/projects/similar-game/gameplay.png"
+    alt:
+      es: "Partida en vivo de Similar Game con palabras clasificadas por cercanía semántica y respuestas en tiempo real"
+      en: "Live Similar Game match with words ordered by semantic proximity and real-time feedback"
+    caption:
+      es: "Partida en vivo mostrando intentos ordenados por ranking de proximidad semántica precomputado en Redis."
+      en: "Live match displaying guesses ranked by semantic proximity precomputed into Redis."

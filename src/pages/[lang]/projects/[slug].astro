@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectLinks from '../../../components/ProjectLinks.astro';
+import ProjectScreenshots from '../../../components/ProjectScreenshots.astro';
+import { LOCALES, isLocale, type Locale } from '../../../i18n/config';
+import {
+  getAlternateUrl,
+  getDictionary,
+  getLocalizedPath,
+  getOtherLocale,
+} from '../../../i18n/utils';
+import { getPublishedProjects, type ProjectEntry } from '../../../utils/projects';
+import { buildPageSeo } from '../../../utils/seo';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+
+  return LOCALES.flatMap((lang) =>
+    projects.map((project) => ({
+      params: { lang, slug: project.id },
+      props: { project },
+    })),
+  );
+}
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+const langParam = Astro.params.lang;
+const locale: Locale = isLocale(langParam) ? langParam : 'es';
+const dict = getDictionary(locale);
+const { data, id } = project;
+
+const currentPath = getLocalizedPath(locale, `projects/${id}`);
+const alternatePath = getAlternateUrl(currentPath, getOtherLocale(locale));
+const catalogHref = getLocalizedPath(locale, 'projects');
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const projectTitle = data.name[locale];
+const ogImage = data.coverImage
+  ? {
+      url: new URL(data.coverImage.image.src, site).toString(),
+      alt: data.coverImage.alt[locale],
+    }
+  : undefined;
+
+const seo = buildPageSeo({
+  locale,
+  title: `${projectTitle} — ${dict.projects.catalogTitle} | ${dict.site.name}`,
+  description: data.shortDescription[locale],
+  pathname: currentPath,
+  site,
+  ogType: 'article',
+  ...(ogImage ? { ogImage } : {}),
+});
+---
+
+<BaseLayout
+  locale={locale}
+  seo={seo}
+  currentPath={currentPath}
+  alternatePath={alternatePath}
+>
+  <article class="container-main py-10 sm:py-14">
+    <nav aria-label={dict.projects.backToCatalog} class="mb-6">
+      <a
+        href={catalogHref}
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-accent"
+      >
+        &larr; {dict.projects.backToCatalog}
+      </a>
+    </nav>
+
+    <header class="mb-10 max-w-4xl space-y-5 border-b border-border pb-8">
+      <h1 class="m-0 text-3xl font-bold tracking-tight sm:text-4xl">
+        {projectTitle}
+      </h1>
+
+      <p class="m-0 text-base leading-relaxed text-muted sm:text-lg">
+        {data.shortDescription[locale]}
+      </p>
+
+      <ProjectLinks
+        locale={locale}
+        repositoryVisibility={data.repositoryVisibility}
+        githubUrl={data.githubUrl}
+        productionUrl={data.productionUrl}
+        demoNote={data.demoNote}
+        projectName={projectTitle}
+      />
+    </header>
+
+    {data.coverImage && (
+      <figure class="card-surface mb-10 overflow-hidden">
+        <Image
+          src={data.coverImage.image}
+          alt={data.coverImage.alt[locale]}
+          width={data.coverImage.image.width}
+          height={data.coverImage.image.height}
+          loading="eager"
+          decoding="async"
+          class="block h-auto w-full object-cover"
+        />
+      </figure>
+    )}
+
+    <div class="max-w-4xl space-y-10">
+      <section aria-labelledby="overview-heading" class="space-y-3">
+        <h2 id="overview-heading" class="text-xl font-semibold text-text">
+          {dict.projects.overviewTitle}
+        </h2>
+        <p class="m-0 text-base leading-relaxed text-muted">
+          {data.description[locale]}
+        </p>
+      </section>
+
+      <section aria-labelledby="problem-heading" class="space-y-3">
+        <h2 id="problem-heading" class="text-xl font-semibold text-text">
+          {dict.projects.problemTitle}
+        </h2>
+        <p class="m-0 text-base leading-relaxed text-muted">
+          {data.problem[locale]}
+        </p>
+      </section>
+
+      {data.role && (
+        <section aria-labelledby="role-heading" class="space-y-3">
+          <h2 id="role-heading" class="text-xl font-semibold text-text">
+            {dict.projects.roleTitle}
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-muted">
+            {data.role[locale]}
+          </p>
+        </section>
+      )}
+
+      <section aria-labelledby="features-heading" class="space-y-3">
+        <h2 id="features-heading" class="text-xl font-semibold text-text">
+          {dict.projects.featuresTitle}
+        </h2>
+        <ul class="m-0 space-y-2 pl-5 text-base leading-relaxed text-muted">
+          {data.features[locale].map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="stack-heading" class="space-y-3">
+        <h2 id="stack-heading" class="text-xl font-semibold text-text">
+          {dict.projects.stackTitle}
+        </h2>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+          {data.technologies.map((tech) => (
+            <li class="tech-tag">{tech}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="architecture-heading" class="space-y-3">
+        <h2 id="architecture-heading" class="text-xl font-semibold text-text">
+          {dict.projects.architectureTitle}
+        </h2>
+        <p class="m-0 text-base leading-relaxed text-muted">
+          {data.architecture[locale]}
+        </p>
+      </section>
+
+      <section aria-labelledby="decisions-heading" class="space-y-3">
+        <h2 id="decisions-heading" class="text-xl font-semibold text-text">
+          {dict.projects.decisionsTitle}
+        </h2>
+        <ul class="m-0 space-y-2 pl-5 text-base leading-relaxed text-muted">
+          {data.technicalDecisions[locale].map((decision) => (
+            <li>{decision}</li>
+          ))}
+        </ul>
+      </section>
+
+      <ProjectScreenshots screenshots={data.screenshots} locale={locale} />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,93 @@
+published: true
+featured: true
+order: 2
+name:
+  es: "BlockRent"
+  en: "BlockRent"
+shortDescription:
+  es: "Plataforma descentralizada de alquiler inmobiliario que combina contratos inteligentes ERC-721/ERC-4907 en Solidity, un indexador de eventos NestJS + MongoDB con búsqueda geoespacial y una dApp en React 19."
+  en: "Decentralized real-estate rental platform combining ERC-721/ERC-4907 Solidity smart contracts, an event-driven NestJS + MongoDB geospatial indexer, and a React 19 Web3 dApp."
+description:
+  es: "Sistema Web3 full-stack desarrollado para el Seminario de Blockchain de la UNQ que modela la propiedad inmobiliaria y el derecho temporal de ocupación como NFTs on-chain, automatizando pagos de alquiler, custodia de depósitos en garantía, ajustes por inflación, reseñas verificadas y acceso token-gated para cerraduras inteligentes."
+  en: "Full-stack Web3 platform built for the UNQ Blockchain Seminar modeling property ownership and temporary rental occupancy as on-chain NFTs, automating rent payments, security deposit escrow, inflation and late-fee rules, verified tenant reviews, and token-gated smart-lock access."
+problem:
+  es: "Reducir la fricción de confianza y la intermediación en contratos de alquiler inmobiliario registrando propiedad, ocupación temporal, custodia de depósitos y reseñas verificadas on-chain sin resignar búsquedas geoespaciales rápidas off-chain."
+  en: "Reducing trust friction and intermediary overhead in property rentals by encoding ownership, time-bounded occupancy rights, deposit escrow, payment rules, and verified tenant reviews on-chain while preserving fast off-chain geospatial discovery."
+role:
+  es: "Integración backend/frontend y servicios Web3."
+  en: "Backend/frontend integration and Web3 services."
+technologies:
+  - "Solidity 0.8.24"
+  - "Hardhat 3"
+  - "OpenZeppelin 5"
+  - "Ethers v6"
+  - "NestJS 11"
+  - "TypeScript"
+  - "MongoDB"
+  - "Mongoose"
+  - "IPFS / Pinata"
+  - "React 19"
+  - "Vite 6"
+  - "Zustand 5"
+  - "MUI 9"
+  - "Tailwind CSS 4"
+  - "Google Maps API"
+  - "Docker"
+features:
+  es:
+    - "Contratos inteligentes para propiedad permanente (PropertyNFT ERC-721), ocupación temporal con vencimiento (RentalNFT ERC-4907), ciclo de vida de contratos con escrow (RentalAgreement), registro global (RentalAgreementFactory) y reseñas verificadas (Review)."
+    - "Indexador en NestJS + MongoDB con Ethers v6 que reproduce eventos históricos en bloques de 9.000 bloques y escucha eventos on-chain en tiempo real."
+    - "Búsqueda geoespacial de propiedades disponibles mediante consultas $near y $maxDistance en MongoDB filtrando inmuebles sin alquiler vigente."
+    - "Carga de imágenes y metadatos hacia IPFS vía Pinata junto con servicio de geocodificación."
+    - "Frontend Web3 con conexión de billetera, panel de propietario, gestión de alquileres para inquilinos, búsqueda en mapa y vista de verificación para cerradura inteligente."
+    - "Despliegue verificado de contratos en la red de pruebas Ethereum Sepolia y suite de 5 archivos de pruebas de contratos (1.120 líneas)."
+  en:
+    - "Smart contracts covering permanent property ownership (PropertyNFT ERC-721), expiring occupancy rights (RentalNFT ERC-4907), escrow-backed lease lifecycle (RentalAgreement), global registry (RentalAgreementFactory), and verified tenant reviews (Review)."
+    - "NestJS + MongoDB indexer using Ethers v6 that replays historical chain events in 9,000-block chunks and subscribes to live blockchain events."
+    - "Geospatial property search using MongoDB $near and $maxDistance queries filtered to currently available properties."
+    - "IPFS image and metadata upload pipeline via Pinata paired with a geocoding service."
+    - "Web3 React frontend with wallet connection, landlord dashboard, tenant lease/payment flows, map-based discovery, and a token-gated smart-lock verification interface."
+    - "Verified contract deployment record on the Ethereum Sepolia testnet backed by 5 Mocha/Chai contract test files (1,120 lines)."
+architecture:
+  es: "Arquitectura híbrida on-chain / off-chain: los contratos inteligentes en Solidity actúan como fuente de verdad para propiedad, custodia de depósitos, pagos y reseñas, mientras un backend NestJS + MongoDB indexa eventos de la cadena para habilitar búsquedas geoespaciales y consultas enriquecidas consumidas por la aplicación React 19 mediante servicios Web3 y sincronización automatizada de ABIs."
+  en: "Hybrid on-chain / off-chain architecture: Solidity smart contracts serve as the source of truth for ownership, deposit escrow, payments, and reviews, while a NestJS + MongoDB backend indexes blockchain events to power geospatial discovery and rich queries consumed by the React 19 frontend via Web3 services and automated ABI synchronization."
+technicalDecisions:
+  es:
+    - "Separación en dos estándares NFT (ERC-721 para titularidad permanente y ERC-4907 para uso temporal) permitiendo verificar ocupación vigente en casos como la cerradura inteligente."
+    - "Resolución dinámica del propietario actual mediante PropertyNFT.ownerOf() en RentalAgreement para soportar transferencias de titularidad sin romper los cobros de alquiler."
+    - "Protección contra reentrada (ReentrancyGuard) en flujos de depósito en garantía y factory para impedir contratos de alquiler superpuestos sobre una misma propiedad."
+    - "Servicios modulares de sincronización en frontend con control de versiones para prevenir condiciones de carrera en el estado del cliente."
+  en:
+    - "Dual-standard NFT modeling separating permanent ownership (ERC-721) from time-bounded occupancy rights (ERC-4907), enabling downstream verification such as the smart-lock interface."
+    - "Dynamic landlord resolution via PropertyNFT.ownerOf() inside RentalAgreement so property ownership transfers do not disrupt active rent payouts."
+    - "ReentrancyGuard protection on security deposit escrow flows and a factory contract preventing overlapping active leases on the same property."
+    - "Modular frontend synchronization services with versioned checks to prevent client store race conditions."
+repositoryVisibility: public
+githubUrl: "https://github.com/CrisIanBech/unq-blockchain"
+coverImage:
+  image: "../../assets/projects/blockrent/map-search.jpg"
+  alt:
+    es: "Buscador geoespacial de propiedades de BlockRent con mapa interactivo, filtros por tipo de inmueble y listado en USDC"
+    en: "BlockRent geospatial property search showing interactive map, property type filters, and USDC listings"
+screenshots:
+  - image: "../../assets/projects/blockrent/map-search.jpg"
+    alt:
+      es: "Mapa interactivo de búsqueda de propiedades en Buenos Aires con filtros y tarjetas de inmuebles"
+      en: "Interactive Buenos Aires property search map with filters and property cards"
+    caption:
+      es: "Búsqueda geoespacial de propiedades disponibles con filtros por categoría y valor mensual en USDC."
+      en: "Geospatial discovery of available properties with category filters and monthly USDC pricing."
+  - image: "../../assets/projects/blockrent/properties-payments.jpg"
+    alt:
+      es: "Panel de propiedades de BlockRent con contratos activos y panel lateral de historial de pagos on-chain"
+      en: "BlockRent properties dashboard showing active rental contracts and on-chain payment history drawer"
+    caption:
+      es: "Gestión de propiedades, contratos activos, retiro de fondos e historial de pagos con hashes de transacción."
+      en: "Property management, active leases, fund withdrawals, and payment history with transaction hashes."
+  - image: "../../assets/projects/blockrent/smartlock.png"
+    alt:
+      es: "Vista Smartlock de BlockRent para apertura de cerradura virtual NFC vinculada al contrato de alquiler on-chain"
+      en: "BlockRent Smartlock interface for token-gated NFC virtual lock access linked to an active on-chain lease"
+    caption:
+      es: "Interfaz Smartlock que verifica la llave vinculada al contrato on-chain para habilitar el acceso."
+      en: "Smartlock interface verifying the lease-linked on-chain key for token-gated property access."

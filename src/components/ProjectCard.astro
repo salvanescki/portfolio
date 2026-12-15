@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/config';
+import { getDictionary, getLocalizedPath } from '../i18n/utils';
+import type { ProjectEntry } from '../utils/projects';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props {
+  project: ProjectEntry;
+  locale: Locale;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, locale, headingLevel = 'h3' } = Astro.props;
+const dict = getDictionary(locale);
+const { data, id } = project;
+
+const detailHref = getLocalizedPath(locale, `projects/${id}`);
+const title = data.name[locale];
+const shortDescription = data.shortDescription[locale];
+
+const initials = title
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((word) => word[0]?.toUpperCase() ?? '')
+  .join('');
+
+const orderLabel = String(data.order).padStart(2, '0');
+const HeadingTag = headingLevel;
+---
+
+<article
+  data-project-card={id}
+  class="card-surface flex h-full flex-col overflow-hidden"
+>
+  <div class="border-b border-border bg-surface-subtle">
+    {data.coverImage ? (
+      <Image
+        src={data.coverImage.image}
+        alt={data.coverImage.alt[locale]}
+        width={data.coverImage.image.width}
+        height={data.coverImage.image.height}
+        loading="lazy"
+        decoding="async"
+        class="block aspect-16/9 w-full object-cover"
+      />
+    ) : (
+      <div
+        data-cover-fallback
+        aria-hidden="true"
+        class="card-fallback-pattern relative flex aspect-16/9 w-full flex-col justify-between overflow-hidden p-5"
+      >
+        <svg
+          class="pointer-events-none absolute -right-6 -bottom-6 h-36 w-36 text-border opacity-70"
+          viewBox="0 0 120 120"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+        >
+          <rect x="14" y="14" width="92" height="92" rx="6" />
+          <rect x="30" y="30" width="60" height="60" rx="4" />
+          <line x1="14" y1="60" x2="106" y2="60" />
+          <line x1="60" y1="14" x2="60" y2="106" />
+        </svg>
+
+        <div class="relative flex items-center justify-between gap-2 font-mono text-xs text-muted">
+          <span class="rounded-xs border border-border bg-surface/90 px-2 py-0.5 text-text">
+            {orderLabel}
+          </span>
+          <span class="truncate rounded-xs border border-border bg-surface/90 px-2 py-0.5">
+            {data.technologies.slice(0, 2).join(' · ')}
+          </span>
+        </div>
+
+        <div class="relative flex items-end justify-between gap-4">
+          <div class="space-y-0.5">
+            <span class="block font-mono text-2xl font-semibold tracking-tight text-text">
+              {initials}
+            </span>
+            <span class="block text-xs font-medium text-muted">
+              {title}
+            </span>
+          </div>
+          <span class="mb-1.5 h-px flex-1 bg-border" />
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between gap-5 p-5">
+    <div class="space-y-3">
+      <HeadingTag class="m-0 text-lg font-semibold leading-snug text-text">
+        <a
+          href={detailHref}
+          class="no-underline transition-colors hover:text-accent"
+        >
+          {title}
+        </a>
+      </HeadingTag>
+
+      <p class="m-0 text-sm leading-relaxed text-muted">
+        {shortDescription}
+      </p>
+
+      <ul
+        aria-label={dict.projects.stackTitle}
+        class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+      >
+        {data.technologies.map((tech) => (
+          <li class="tech-tag">{tech}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <a
+        href={detailHref}
+        class="text-sm font-semibold text-accent no-underline hover:underline"
+      >
+        {dict.projects.viewDetails} &rarr;
+      </a>
+
+      <ProjectLinks
+        locale={locale}
+        repositoryVisibility={data.repositoryVisibility}
+        githubUrl={data.githubUrl}
+        productionUrl={data.productionUrl}
+        compact={true}
+        projectName={title}
+      />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { LOCALES, isLocale, type Locale } from '../../../i18n/config';
+import { getDictionary, getLocalizedPath } from '../../../i18n/utils';
+import { getPublishedProjects } from '../../../utils/projects';
+import { buildPageSeo } from '../../../utils/seo';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+interface Props {
+  empty?: never;
+}
+
+const langParam = Astro.params.lang;
+const locale: Locale = isLocale(langParam) ? langParam : 'es';
+const dict = getDictionary(locale);
+const projects = await getPublishedProjects();
+
+const currentPath = getLocalizedPath(locale, 'projects');
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const seo = buildPageSeo({
+  locale,
+  title: `${dict.projects.catalogTitle} | ${dict.site.name}`,
+  description: dict.projects.catalogDescription,
+  pathname: currentPath,
+  site,
+  ogType: 'website',
+});
+---
+
+<BaseLayout locale={locale} seo={seo} currentPath={currentPath}>
+  <section class="container-main py-12 sm:py-16">
+    <header class="mb-12 max-w-3xl space-y-4">
+      <h1 class="m-0 text-3xl font-bold tracking-tight sm:text-4xl">
+        {dict.projects.catalogTitle}
+      </h1>
+      <p class="m-0 text-base leading-relaxed text-muted">
+        {dict.projects.catalogDescription}
+      </p>
+    </header>
+
+    {projects.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard project={project} locale={locale} headingLevel="h2" />
+        ))}
+      </div>
+    ) : (
+      <p
+        data-empty-catalog
+        class="card-surface m-0 p-6 text-sm text-muted"
+      >
+        {dict.projects.emptyState}
+      </p>
+    )}
+  </section>
+</BaseLayout>
